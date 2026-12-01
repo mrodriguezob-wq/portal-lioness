@@ -1,0 +1,3397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal LIONESS — Dirección Comercial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #04050c;
+      --bg-panel: rgba(13, 17, 34, 0.78);
+      --bg-card: rgba(18, 23, 45, 0.72);
+      --border-glass: rgba(255, 255, 255, 0.11);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #00e5ff;
+      --accent-teal: #20e0a0;
+      --accent-gold: #ffd85a;
+      --accent-red: #ff5f7a;
+      --accent-purple: #b36bff;
+      --accent-orange: #ff8a3d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(0, 229, 255, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(255, 138, 61, 0.08), transparent 40%),
+        var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 268px;
+      min-width: 268px;
+      background: linear-gradient(180deg, rgba(6, 7, 16, 0.96), rgba(14, 10, 28, 0.95));
+      border-right: 1px solid var(--border-glass);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 120;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      backdrop-filter: blur(20px);
+    }
+
+    .sidebar.collapsed {
+      width: 76px;
+      min-width: 76px;
+    }
+
+    .sidebar.collapsed .lioness-brand-sub,
+    .sidebar.collapsed .sidebar-section-label,
+    .sidebar.collapsed .menu-label,
+    .sidebar.collapsed .sidebar-footer {
+      display: none;
+    }
+
+    .sidebar.collapsed .lioness-brand {
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .sidebar.collapsed .menu-item {
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .sidebar-header {
+      padding: 20px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .lioness-brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #ffffff 0%, #c084fc 55%, #00e5ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lioness-brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .sidebar-section-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #64748b;
+      padding: 16px 20px 8px;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 0 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      margin-bottom: 4px;
+      border-radius: 11px;
+      cursor: pointer;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .menu-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+
+    .menu-item.active {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(0, 229, 255, 0.10));
+      border-color: rgba(192, 132, 252, 0.42);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .menu-icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .sidebar-footer {
+      padding: 14px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .footer-role {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+    }
+
+    .footer-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .footer-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--accent-teal);
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .footer-status span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--accent-teal);
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 110;
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    /* WRAPPER & HEADER */
+    .main-wrapper {
+      flex: 1;
+      margin-left: 268px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: margin-left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      width: calc(100% - 268px);
+    }
+
+    body:has(.sidebar.collapsed) .main-wrapper {
+      margin-left: 76px;
+      width: calc(100% - 76px);
+    }
+
+    header {
+      height: 64px;
+      padding: 0 24px;
+      background: rgba(8, 11, 24, 0.82);
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(18px);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-left h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .btn-toggle-sidebar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      background: rgba(139, 92, 246, 0.14);
+      color: #ffffff;
+      font-size: 17px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cache-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(32, 224, 160, 0.1);
+      border: 1px solid rgba(32, 224, 160, 0.3);
+      font-size: 11px;
+      font-weight: 700;
+      color: #8cf8d3;
+      cursor: pointer;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--accent-teal);
+    }
+
+    .live-dot.syncing {
+      background: var(--accent-gold);
+      box-shadow: 0 0 10px var(--accent-gold);
+      animation: pulseDot 0.9s infinite alternate;
+    }
+
+    @keyframes pulseDot {
+      from { transform: scale(0.85); opacity: 0.65; }
+      to { transform: scale(1.2); opacity: 1; }
+    }
+
+    .user-badge {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      color: var(--accent-cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-logout {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 95, 122, 0.38);
+      background: rgba(255, 95, 122, 0.1);
+      color: #ff9cb0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* CONTENIDO Y PESTAÑAS */
+    .content {
+      padding: 22px 24px 40px;
+      flex: 1;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeTab 0.22s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(16px);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .form-control {
+      background: rgba(6, 9, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14);
+    }
+
+    .btn-primary, .btn-success {
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid rgba(255, 164, 72, 0.45);
+      background: linear-gradient(135deg, rgba(255, 145, 45, 0.25), rgba(255, 184, 88, 0.12));
+      color: #ffe2b8;
+    }
+
+    .btn-success {
+      border-color: rgba(32, 224, 160, 0.42);
+      background: linear-gradient(135deg, rgba(32, 224, 160, 0.22), rgba(0, 229, 255, 0.1));
+      color: #9bfce0;
+    }
+
+    /* GRID DE TARJETAS KPI */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-left: 4px solid var(--accent-cyan) !important;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+
+    .card h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* TABLAS */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .lioness-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .lioness-table th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.02);
+      white-space: nowrap;
+    }
+
+    .lioness-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .lioness-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .st-desembolsado {
+      background: rgba(32, 224, 160, 0.15);
+      color: #6ef7c8;
+      border: 1px solid rgba(32, 224, 160, 0.35);
+    }
+
+    .st-proceso {
+      background: rgba(255, 216, 90, 0.14);
+      color: #ffe68c;
+      border: 1px solid rgba(255, 216, 90, 0.35);
+    }
+
+    .st-rechazado {
+      background: rgba(255, 95, 122, 0.15);
+      color: #ff94a6;
+      border: 1px solid rgba(255, 95, 122, 0.35);
+    }
+
+    .st-neutro {
+      background: rgba(0, 229, 255, 0.14);
+      color: #8cf2ff;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+
+    .action-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-act {
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-wa {
+      background: rgba(32, 224, 160, 0.16);
+      color: #6ef7c8;
+      border: 1px solid rgba(32, 224, 160, 0.38);
+    }
+
+    .btn-call {
+      background: rgba(0, 229, 255, 0.16);
+      color: #8cf2ff;
+      border: 1px solid rgba(0, 229, 255, 0.38);
+    }
+
+    /* INICIO EJECUTIVO */
+    .exec-hero {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(0, 229, 255, 0.08), rgba(14, 18, 36, 0.9));
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    .exec-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .exec-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .exec-hero h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .exec-hero p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 720px;
+    }
+
+    .exec-date {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .exec-date span {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .exec-date strong {
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .exec-role-pill {
+      align-self: flex-end;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(192, 132, 252, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      color: #e9d5ff !important;
+      font-size: 10px !important;
+    }
+
+    .exec-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .exec-kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 15px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .exec-kpi small {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .exec-kpi strong {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .exec-kpi span {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .exec-kpi.green strong { color: var(--accent-teal); }
+    .exec-kpi.cyan strong { color: var(--accent-cyan); }
+    .exec-kpi.gold strong { color: var(--accent-gold); }
+    .exec-kpi.red strong { color: var(--accent-red); }
+    .exec-kpi.purple strong { color: var(--accent-purple); }
+
+    .exec-main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .exec-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .exec-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .exec-panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .exec-panel-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .exec-refresh {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 164, 72, 0.45);
+      background: rgba(255, 145, 45, 0.16);
+      color: #ffe2b8;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exec-chart {
+      position: relative;
+      height: 290px;
+    }
+
+    .exec-side-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exec-rank-row {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .exec-rank-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      background: rgba(139, 92, 246, 0.18);
+      color: #e9d5ff;
+    }
+
+    .exec-rank-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .exec-rank-meta {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .exec-progress {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .exec-progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    }
+
+    .exec-rank-money {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-teal);
+      text-align: right;
+    }
+
+    .exec-rank-nm {
+      font-size: 10.5px;
+      color: var(--accent-cyan);
+      text-align: right;
+    }
+
+    .exec-empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .exec-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .exec-action {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 15px;
+      padding: 16px 18px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .exec-action:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.4);
+    }
+
+    .exec-action-arrow {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      color: var(--accent-cyan);
+      font-weight: 800;
+    }
+
+    .exec-action-icon {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .exec-action-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .exec-action-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* EXPORTAR VENTAS MODAL */
+    .mv-export-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .mv-export-copy {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mv-export-icon {
+      font-size: 22px;
+    }
+
+    .mv-export-copy strong {
+      display: block;
+      font-size: 13.5px;
+      color: #ffffff;
+    }
+
+    .mv-export-copy span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mv-export-open {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(32, 224, 160, 0.45);
+      background: rgba(32, 224, 160, 0.14);
+      color: #8cf8d3;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mv-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .mv-modal-backdrop.active {
+      display: flex;
+    }
+
+    .mv-export-modal {
+      width: 100%;
+      max-width: 480px;
+      background: #0d1224;
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .mv-modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .mv-modal-head h3 {
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .mv-modal-head p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .mv-modal-close {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .mv-modal-body {
+      padding: 18px 20px;
+    }
+
+    .mv-status-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 8px;
+      font-size: 12px;
+    }
+
+    .mv-status-actions button {
+      background: transparent;
+      border: none;
+      color: var(--accent-cyan);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .mv-status-list {
+      max-height: 180px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 10px;
+      background: rgba(6, 9, 20, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+    }
+
+    .mv-status-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .mv-status-count {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .mv-modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .mv-modal-cancel {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mv-modal-download {
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: 1px solid rgba(32, 224, 160, 0.45);
+      background: rgba(32, 224, 160, 0.2);
+      color: #8cf8d3;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* MI EQUIPO, COMPARATIVO, PRESENTACIÓN GERENCIAL, EXPEDIENTES, PLANILLAS */
+    .eq-hero, .cmp-hero, .pg-hero {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+
+    .eq-hero h2, .cmp-hero h2, .pg-hero h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .eq-hero p, .cmp-hero p, .pg-hero p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .eq-filters, .cmp-filters, .pg-controls {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .eq-field, .pg-field {
+      flex: 1;
+      min-width: 165px;
+    }
+
+    .eq-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .eq-kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .eq-kpi small {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .eq-kpi strong {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .eq-kpi span {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .eq-grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .eq-panel, .cmp-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .eq-panel h3, .cmp-section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin-bottom: 12px;
+    }
+
+    .eq-chart, .cmp-chart-box {
+      position: relative;
+      height: 260px;
+    }
+
+    .eq-alerts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .eq-alert {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .eq-alert b {
+      font-size: 12.5px;
+      color: var(--accent-gold);
+    }
+
+    .eq-alert p {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    .planilla-base-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(32, 224, 160, 0.09);
+      border: 1px solid rgba(32, 224, 160, 0.28);
+      font-size: 12.5px;
+      color: #d1fae5;
+      margin-bottom: 16px;
+    }
+
+    .planilla-comision { color: var(--accent-cyan); font-weight: 700; }
+    .planilla-bono { color: var(--accent-gold); font-weight: 700; }
+    .planilla-total { color: var(--accent-teal); font-weight: 800; }
+
+    .exp-glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 15px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cmp-period-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .cmp-period-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .cmp-period-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .cmp-period-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .cmp-status-tile {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cmp-status-tile small { font-size: 10.5px; color: var(--text-muted); }
+    .cmp-status-tile strong { font-size: 16px; font-weight: 800; color: #ffffff; }
+    .cmp-status-tile em { font-size: 10.5px; font-style: normal; color: #94a3b8; }
+    .cmp-status-tile.green strong { color: var(--accent-teal); }
+    .cmp-status-tile.amber strong { color: var(--accent-gold); }
+    .cmp-status-tile.red strong { color: var(--accent-red); }
+
+    .cmp-delta-grid, .cmp-award-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cmp-delta, .cmp-award {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cmp-award {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cmp-award-icon { font-size: 24px; }
+    .cmp-delta small, .cmp-award small { font-size: 10.5px; color: var(--text-muted); display: block; }
+    .cmp-delta strong, .cmp-award strong { font-size: 16px; font-weight: 800; color: #ffffff; display: block; }
+    .cmp-delta span, .cmp-award span { font-size: 11px; color: var(--text-muted); display: block; }
+
+    .up { color: var(--accent-teal) !important; font-weight: 700; }
+    .down { color: var(--accent-red) !important; font-weight: 700; }
+    .flat { color: var(--text-muted) !important; }
+
+    .pg-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pg-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .pg-btn-ppt { border-color: rgba(255, 138, 61, 0.5); color: #ffd7b5; }
+    .pg-btn-pdf { border-color: rgba(255, 95, 122, 0.5); color: #ffb3c1; }
+    .pg-btn-slides { border-color: rgba(255, 216, 90, 0.5); color: #fff0b3; }
+
+    .pg-status {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .pg-status.show { display: block; }
+    .pg-status.ok { background: rgba(32, 224, 160, 0.14); color: #8cf8d3; border: 1px solid rgba(32, 224, 160, 0.35); }
+    .pg-status.err { background: rgba(255, 95, 122, 0.14); color: #ffa8b8; border: 1px solid rgba(255, 95, 122, 0.35); }
+    .pg-status.info { background: rgba(0, 229, 255, 0.14); color: #9cf5ff; border: 1px solid rgba(0, 229, 255, 0.35); }
+
+    .pg-preview {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .pg-preview-empty {
+      padding: 32px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .pg-slide {
+      background: linear-gradient(135deg, #0b132b, #141f3d);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 16px;
+    }
+
+    .pg-slide.cover {
+      background: linear-gradient(135deg, #130b2e, #091a36);
+      padding: 36px 28px;
+    }
+
+    .pg-brand { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-cyan); }
+    .pg-cover-title { font-size: 28px; font-weight: 800; color: #ffffff; margin-top: 8px; }
+    .pg-cover-period { font-size: 16px; font-weight: 800; color: var(--accent-gold); margin-top: 6px; }
+    .pg-cover-message { font-size: 14px; color: #e2e8f0; margin-top: 14px; }
+    .pg-cover-foot { font-size: 11px; color: var(--text-muted); margin-top: 16px; }
+
+    .pg-slide h2 { font-size: 20px; font-weight: 800; color: #ffffff; margin-bottom: 16px; }
+    .pg-sub { font-size: 13px; color: var(--accent-cyan); margin-left: 8px; }
+
+    .pg-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pg-kpi {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .pg-kpi small { font-size: 10.5px; color: var(--text-muted); display: block; }
+    .pg-kpi strong { font-size: 17px; font-weight: 800; color: #ffffff; display: block; margin-top: 4px; }
+    .pg-kpi span { font-size: 10.5px; color: #94a3b8; display: block; margin-top: 2px; }
+
+    .pg-message {
+      background: rgba(0, 229, 255, 0.08);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #f1f5f9;
+      margin-bottom: 14px;
+    }
+
+    .pg-message b { display: block; font-size: 10.5px; letter-spacing: 0.08em; color: var(--accent-cyan); margin-bottom: 4px; }
+
+    .pg-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .exec-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .main-wrapper,
+      body:has(.sidebar.collapsed) .main-wrapper {
+        margin-left: 0;
+        width: 100%;
+      }
+      header {
+        padding: 0 14px;
+      }
+      .content {
+        padding: 16px 14px 32px;
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+</head>
+<body>
+
+  <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR LATERAL GLASSY -->
+  <aside class="sidebar" id="mainSidebar">
+    <div>
+      <div class="sidebar-header">
+        <div class="lioness-brand">PORTAL LIONESS</div>
+        <div class="lioness-brand-sub">DIRECCIÓN COMERCIAL</div>
+      </div>
+      <div class="sidebar-section-label">NAVEGACIÓN</div>
+      <ul class="sidebar-menu">
+        <li class="menu-item active" onclick="switchTab('inicio', this)"><span class="menu-icon">🏠</span><span class="menu-label">Inicio</span></li>
+        <li class="menu-item role-ejecutivo role-supervisor role-admin" onclick="switchTab('mis-ventas', this)"><span class="menu-icon">📊</span><span class="menu-label">Mis Ventas &amp; SLA</span></li>
+        <li class="menu-item role-supervisor role-admin" onclick="switchTab('equipo', this)"><span class="menu-icon">👥</span><span class="menu-label">Mi Equipo</span></li>
+        <li class="menu-item role-ejecutivo role-supervisor role-admin" onclick="switchTab('planillas', this)"><span class="menu-icon">💵</span><span class="menu-label">Planillas</span></li>
+        <li class="menu-item role-ejecutivo role-supervisor role-admin" onclick="switchTab('expedientes', this)"><span class="menu-icon">📁</span><span class="menu-label">Expedientes PDF</span></li>
+        <li class="menu-item role-admin role-supervisor role-ejecutivo" onclick="switchTab('usuarios', this)"><span class="menu-icon">⚙️</span><span class="menu-label">Gestión de Usuarios</span></li>
+        <li class="menu-item role-admin role-consulta" onclick="switchTab('comparativo', this)"><span class="menu-icon">⚖️</span><span class="menu-label">Comparativo</span></li>
+        <li class="menu-item role-admin" onclick="switchTab('reportes-globales', this)"><span class="menu-icon">📈</span><span class="menu-label">Reportes Globales</span></li>
+        <li class="menu-item role-admin role-supervisor role-ejecutivo role-consulta" onclick="switchTab('presentacion-gerencial', this)"><span class="menu-icon">🎯</span><span class="menu-label">Presentación Gerencial</span></li>
+      </ul>
+    </div>
+    <div class="sidebar-footer">
+      <div class="footer-role" id="footerUserRole">JEFE ZONAL LIONESS</div>
+      <div class="footer-name" id="footerUserName">MIGUEL RODRIGUEZ</div>
+      <div class="footer-status"><span></span> SESIÓN ACTIVA</div>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="main-wrapper">
+    <header>
+      <div class="header-left">
+        <button class="btn-toggle-sidebar" onclick="toggleSidebar()" title="Menú de Navegación">☰</button>
+        <h2 id="sectionTitle">Inicio</h2>
+      </div>
+
+      <div class="user-info">
+        <span class="cache-indicator" id="cacheStatusBadge" onclick="sincronizarTodoEnVivo(true)" title="Clic para sincronizar ahora con Google Drive">
+          <i class="live-dot" id="liveDot"></i>
+          <span id="liveStatusText">En vivo</span>
+        </span>
+        <span class="user-badge" id="userRolBadge">ROL</span>
+        <span id="userName" style="font-weight: 700; font-size: 13px;">Cargando...</span>
+        <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- PESTAÑA: INICIO / DASHBOARD EJECUTIVO (MES ACTUAL) -->
+      <section id="tab-inicio" class="tab-content active">
+        <div class="exec-hero">
+          <div class="exec-hero-top">
+            <div>
+              <span class="exec-kicker" id="execMonthBadge">MES ACTUAL · RESUMEN EJECUTIVO</span>
+              <h2 id="execGreeting">¡Bienvenido al Portal LIONESS!</h2>
+              <p id="execSubtitle">Resumen esencial del mes actual: desembolsos, operaciones, top ejecutivos y desempeño por supervisor.</p>
+            </div>
+            <div class="exec-date">
+              <span>PERÍODO ACTIVO</span>
+              <strong id="execPeriodLabel">MES ACTUAL</strong>
+              <span id="execRolePill" class="exec-role-pill">USUARIO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exec-kpi-grid">
+          <div class="exec-kpi green">
+            <small>Desembolso Bruto - MAF (Mes)</small>
+            <strong id="execDesembolso">S/ 0.00</strong>
+            <span id="execDesembolsoSub">0 operaciones desembolsadas</span>
+          </div>
+          <div class="exec-kpi cyan">
+            <small>Desembolso New Money (Mes)</small>
+            <strong id="execNewMoney">S/ 0.00</strong>
+            <span>Base New Money desembolsada</span>
+          </div>
+          <div class="exec-kpi gold">
+            <small>En proceso (Mes)</small>
+            <strong id="execProceso">S/ 0.00</strong>
+            <span id="execProcesoSub">0 operaciones en gestión</span>
+          </div>
+          <div class="exec-kpi red">
+            <small>Rechazado (Mes)</small>
+            <strong id="execRechazado">S/ 0.00</strong>
+            <span id="execRechazadoSub">0 operaciones rechazadas</span>
+          </div>
+          <div class="exec-kpi purple">
+            <small>Operaciones del Mes</small>
+            <strong id="execOps">0</strong>
+            <span id="execOpsSub">Total gestionado en el mes</span>
+          </div>
+        </div>
+
+        <div class="exec-main-grid">
+          <div class="exec-panel">
+            <div class="exec-panel-head">
+              <div>
+                <div class="exec-panel-title">📊 Desembolso por Supervisor · <span id="execChartPeriod">MES ACTUAL</span></div>
+                <div class="exec-panel-sub">Comparativa de Desembolso Bruto - MAF vs. New Money del mes</div>
+              </div>
+              <button class="exec-refresh" onclick="sincronizarTodoEnVivo(true)">↻ Actualizar</button>
+            </div>
+            <div class="exec-chart"><canvas id="execChartGestion"></canvas></div>
+          </div>
+
+          <div class="exec-panel">
+            <div class="exec-panel-head">
+              <div>
+                <div class="exec-panel-title">🏆 Top 5 Ejecutivos del Mes</div>
+                <div class="exec-panel-sub">Mayor Desembolso Bruto - MAF · <span id="execRankPeriod">MES ACTUAL</span></div>
+              </div>
+            </div>
+            <div id="execRanking" class="exec-side-list"></div>
+          </div>
+        </div>
+
+        <div class="exec-bottom-grid">
+          <div class="exec-action" onclick="switchTab('mis-ventas', document.querySelector('.sidebar-menu li[onclick*=&quot;mis-ventas&quot;]'))">
+            <span class="exec-action-arrow">↗</span>
+            <div class="exec-action-icon">📊</div>
+            <div class="exec-action-title">Mis Ventas &amp; SLA</div>
+            <div class="exec-action-text">Detalle completo, filtros históricos, estados ISTS y seguimiento rápido.</div>
+          </div>
+          <div class="exec-action" onclick="switchTab('equipo', document.querySelector('.sidebar-menu li[onclick*=&quot;equipo&quot;]'))">
+            <span class="exec-action-arrow">↗</span>
+            <div class="exec-action-icon">👥</div>
+            <div class="exec-action-title">Mi Equipo</div>
+            <div class="exec-action-text">Desempeño por supervisor, ejecutivo y convenios.</div>
+          </div>
+          <div class="exec-action" onclick="switchTab('planillas', document.querySelector('.sidebar-menu li[onclick*=&quot;planillas&quot;]'))">
+            <span class="exec-action-arrow">↗</span>
+            <div class="exec-action-icon">💵</div>
+            <div class="exec-action-title">Planillas</div>
+            <div class="exec-action-text">Cálculo de comisiones y bonos sobre Desembolso New Money.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: MIS VENTAS -->
+      <section id="tab-mis-ventas" class="tab-content">
+        <div class="panel-box" style="display: flex; gap: 14px; flex-wrap: wrap; align-items: end;">
+          <div>
+            <label class="form-label">Período Gestión:</label>
+            <select id="filterGestion" onchange="aplicarFiltrosVentas()" class="form-control" style="min-width: 140px;">
+              <option value="TODOS">-- Todas las Gestiones --</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Supervisor (SDV):</label>
+            <select id="filterSdv" onchange="onSdvChange()" class="form-control" style="min-width: 165px;">
+              <option value="TODOS">-- Todos los SDV --</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Ejecutivo:</label>
+            <select id="filterEjecutivo" onchange="aplicarFiltrosVentas()" class="form-control" style="min-width: 165px;">
+              <option value="TODOS">-- Todos los Ejecutivos --</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Estatus ISTS:</label>
+            <select id="filterEstatus" onchange="aplicarFiltrosVentas()" class="form-control" style="min-width: 180px;">
+              <option value="TODOS">-- Todos los Estatus --</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Buscar Cliente / DNI:</label>
+            <input type="text" id="searchClient" onkeyup="aplicarFiltrosVentas()" placeholder="DNI (8 dígitos) o Nombre..." class="form-control" style="min-width: 190px;">
+          </div>
+          <div style="margin-left: auto; display: flex; gap: 8px;">
+            <button onclick="sincronizarTodoEnVivo(true)" class="btn-primary" title="Forzar descarga desde el servidor">
+              🔄 Sincronizar Base
+            </button>
+          </div>
+        </div>
+
+        <div class="mv-export-card">
+          <div class="mv-export-copy">
+            <div class="mv-export-icon">📊</div>
+            <div>
+              <strong>Exportar reporte de Mis Ventas</strong>
+              <span>Descarga tus operaciones en Excel (.xlsx) con MAF Total y Desembolso New Money; el Desembolso Bruto - MAF solo considera APROBADO/DESEMBOLSADO.</span>
+            </div>
+          </div>
+          <button type="button" class="mv-export-open" onclick="abrirModalExportacionVentas()">
+            ⬇ Configurar descarga XLSX
+          </button>
+        </div>
+
+        <div class="grid">
+          <div class="card" style="border-left-color: var(--accent-teal) !important;">
+            <h3>Desembolso Bruto - MAF</h3>
+            <p id="kpiDesembolsado" style="color: var(--accent-teal);">S/ 0.00</p>
+          </div>
+          <div class="card" style="border-left-color: var(--accent-cyan) !important;">
+            <h3>Desembolso New Money</h3>
+            <p id="kpiNewMoney" style="color: var(--accent-cyan);">S/ 0.00</p>
+          </div>
+          <div class="card" style="border-left-color: var(--accent-gold) !important;">
+            <h3>En Evaluación / Tránsito</h3>
+            <p id="kpiEvaluacion" style="color: var(--accent-gold);">S/ 0.00</p>
+          </div>
+          <div class="card" style="border-left-color: var(--accent-red) !important;">
+            <h3>Total Rechazado</h3>
+            <p id="kpiRechazado" style="color: var(--accent-red);">S/ 0.00</p>
+          </div>
+          <div class="card" style="border-left-color: var(--accent-cyan) !important;">
+            <h3>Operaciones Desembolsadas</h3>
+            <p id="kpiCantDesembolso">0</p>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+            <h3 style="color: var(--accent-cyan); font-size: 16px;">📋 Gestión de Operaciones y Seguimiento Rápido</h3>
+            <span style="font-size: 11px; color: var(--text-muted);">💡 Sincronización automática cada 15 segundos con Google Drive.</span>
+          </div>
+          <div class="table-responsive">
+            <table class="lioness-table">
+              <thead>
+                <tr>
+                  <th>Gestión</th>
+                  <th>SDV</th>
+                  <th>Ejecutivo</th>
+                  <th>Convenio</th>
+                  <th>Cliente (DNI / Nombre)</th>
+                  <th>Monto (MAF / NM)</th>
+                  <th>Estatus ISTS &amp; SLA</th>
+                  <th>Acciones Rápidas</th>
+                </tr>
+              </thead>
+              <tbody id="ventasTableBody">
+                <tr>
+                  <td colspan="8" style="text-align: center; padding: 24px; color: var(--text-muted);">Cargando base de ventas...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Modal Exportación XLSX -->
+        <div id="modalExportVentas" class="mv-modal-backdrop" onclick="if(event.target===this) cerrarModalExportacionVentas()">
+          <div class="mv-export-modal" role="dialog" aria-modal="true">
+            <div class="mv-modal-head">
+              <div>
+                <h3>Descargar ventas en Excel</h3>
+                <p>Selecciona el período y marca los estados ISTS que deseas incluir.</p>
+              </div>
+              <button type="button" class="mv-modal-close" onclick="cerrarModalExportacionVentas()">×</button>
+            </div>
+            <div class="mv-modal-body">
+              <label class="form-label" for="exportVentasGestion">Período de gestión</label>
+              <select id="exportVentasGestion" class="form-control" style="width: 100%;">
+                <option value="TODOS">Todas las gestiones</option>
+              </select>
+              <div class="mv-status-toolbar">
+                <strong>Estados ISTS</strong>
+                <div class="mv-status-actions">
+                  <button type="button" onclick="marcarEstadosExportacion(true)">Marcar todos</button>
+                  <button type="button" onclick="marcarEstadosExportacion(false)">Desmarcar</button>
+                </div>
+              </div>
+              <div id="listaEstadosExportacion" class="mv-status-list"></div>
+              <div id="contadorEstadosExportacion" class="mv-status-count">Todos los estados seleccionados.</div>
+            </div>
+            <div class="mv-modal-foot">
+              <button type="button" class="mv-modal-cancel" onclick="cerrarModalExportacionVentas()">Cancelar</button>
+              <button type="button" class="mv-modal-download" onclick="exportarMisVentasXLSX()">⬇ Descargar XLSX</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: MI EQUIPO -->
+      <section id="tab-equipo" class="tab-content">
+        <div class="eq-hero">
+          <h2>👥 Mi Equipo — Centro de Gestión Comercial</h2>
+          <p>Visión ejecutiva del desempeño por supervisor, ejecutivo y convenio.</p>
+        </div>
+
+        <div class="eq-filters">
+          <div class="eq-field">
+            <label class="form-label">Gestión</label>
+            <select id="eqFilterGestion" onchange="actualizarModuloEquipo()" class="form-control" style="width:100%"><option value="TODOS">Todas las gestiones</option></select>
+          </div>
+          <div class="eq-field">
+            <label class="form-label">Supervisor / SDV</label>
+            <select id="eqFilterSdv" onchange="actualizarModuloEquipo()" class="form-control" style="width:100%"><option value="TODOS">Todos los supervisores</option></select>
+          </div>
+          <div class="eq-field">
+            <label class="form-label">Ejecutivo</label>
+            <select id="eqFilterEjecutivo" onchange="actualizarModuloEquipo()" class="form-control" style="width:100%"><option value="TODOS">Todos los ejecutivos</option></select>
+          </div>
+          <div class="eq-field">
+            <label class="form-label">Convenio</label>
+            <select id="eqFilterConvenio" onchange="actualizarModuloEquipo()" class="form-control" style="width:100%"><option value="TODOS">Todos los convenios</option></select>
+          </div>
+          <button class="btn-primary" onclick="sincronizarTodoEnVivo(true)">🔄 Actualizar</button>
+        </div>
+
+        <div class="eq-kpis">
+          <div class="eq-kpi"><small>Operaciones gestionadas</small><strong id="eqKpiOperaciones">0</strong><span>Registros filtrados</span></div>
+          <div class="eq-kpi"><small>Desembolso Bruto - MAF</small><strong id="eqKpiDesembolso">S/ 0</strong><span id="eqKpiDesembolsoSub">0 operaciones</span></div>
+          <div class="eq-kpi"><small>Desembolso New Money</small><strong id="eqKpiNewMoney">S/ 0.00</strong><span>Valor NEW MONEY</span></div>
+          <div class="eq-kpi"><small>En proceso</small><strong id="eqKpiProceso">S/ 0</strong><span>Analista / SSU / otros</span></div>
+          <div class="eq-kpi"><small>Rechazado</small><strong id="eqKpiRechazo">S/ 0</strong><span>Operaciones rechazadas</span></div>
+          <div class="eq-kpi"><small>Tasa de desembolso</small><strong id="eqKpiTasa">0%</strong><span>Desembolsado / total</span></div>
+          <div class="eq-kpi"><small>Convenios activos</small><strong id="eqKpiConvenios">0</strong><span>Con operaciones</span></div>
+        </div>
+
+        <div class="eq-grid2">
+          <div class="eq-panel">
+            <h3>🏆 Desempeño por Supervisor</h3>
+            <div class="eq-chart"><canvas id="chartEquipoSupervisores"></canvas></div>
+          </div>
+          <div class="eq-panel">
+            <h3>🎯 Desempeño por Ejecutivo</h3>
+            <div class="eq-chart"><canvas id="chartEquipoEjecutivos"></canvas></div>
+          </div>
+        </div>
+
+        <div class="eq-panel" style="margin-bottom:20px;">
+          <h3>👤 Informe detallado por Supervisor y sus Ejecutivos</h3>
+          <div class="table-responsive">
+            <table class="lioness-table">
+              <thead><tr>
+                <th>Supervisor</th><th>Ejecutivo</th><th>Operaciones</th><th>Desembolso Bruto - MAF</th>
+                <th>En proceso</th><th>Rechazado</th><th>Tasa</th><th>Convenios</th>
+              </tr></thead>
+              <tbody id="eqEquipoTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="eq-grid2">
+          <div class="eq-panel">
+            <h3>🏛️ Convenios prospectados / gestionados</h3>
+            <div class="eq-chart"><canvas id="chartEquipoConvenios"></canvas></div>
+          </div>
+          <div class="eq-panel">
+            <h3>💡 Alertas de Gestión</h3>
+            <div id="eqAlerts" class="eq-alerts"></div>
+          </div>
+        </div>
+
+        <div class="eq-panel">
+          <h3>🏛️ Detalle por Convenio</h3>
+          <div class="table-responsive">
+            <table class="lioness-table">
+              <thead><tr>
+                <th>#</th><th>Convenio</th><th>Supervisor(es)</th><th>Ejecutivos</th>
+                <th>Operaciones</th><th>Desembolso Bruto - MAF</th><th>En proceso</th><th>Rechazado</th><th>Tasa</th>
+              </tr></thead>
+              <tbody id="eqConveniosTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: PLANILLAS -->
+      <section id="tab-planillas" class="tab-content">
+        <div class="panel-box" style="display: flex; gap: 15px; flex-wrap: wrap; align-items: end;">
+          <div>
+            <label class="form-label">Período Gestión:</label>
+            <select id="filterPlanillaGestion" onchange="calcularPlanilla()" class="form-control" style="min-width: 160px;">
+              <option value="TODOS">-- Todas las Gestiones --</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label">Supervisor (SDV):</label>
+            <select id="filterPlanillaSdv" onchange="calcularPlanilla()" class="form-control" style="min-width: 180px;">
+              <option value="TODOS">-- Todos los SDV --</option>
+            </select>
+          </div>
+
+          <div style="margin-left: auto; display: flex; gap: 10px;">
+            <button onclick="aprobarPlanilla()" class="role-admin btn-primary">
+              ✅ Aprobar Planilla
+            </button>
+            <button onclick="exportarPlanillaExcel()" class="btn-success">
+              📊 Exportar CSV / Excel
+            </button>
+          </div>
+        </div>
+
+        <div class="planilla-base-note">
+          <span style="font-size:16px">💰</span>
+          <span><strong>Base oficial de cálculo:</strong> las comisiones y bonos de cada ejecutivo se calculan sobre el <strong>DESEMBOLSO NEW MONEY (Columna L)</strong> de las operaciones APROBADO/DESEMBOLSADO.</span>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Desembolso Bruto - MAF</h3>
+            <p id="kpiPlanillaDesembolso">S/ 0.00</p>
+          </div>
+          <div class="card">
+            <h3>Desembolso New Money</h3>
+            <p id="kpiPlanillaNewMoney" style="color: var(--accent-teal);">S/ 0.00</p>
+          </div>
+          <div class="card">
+            <h3>Total Comisiones</h3>
+            <p id="kpiPlanillaComisiones">S/ 0.00</p>
+          </div>
+          <div class="card">
+            <h3>Total Bonos</h3>
+            <p id="kpiPlanillaBonos">S/ 0.00</p>
+          </div>
+          <div class="card">
+            <h3>Total a Pagar (Día 18)</h3>
+            <p id="kpiPlanillaTotalPagar" style="color: var(--accent-teal);">S/ 0.00</p>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3 style="color: var(--accent-cyan); margin-bottom: 15px;">📋 Detalle de Compensaciones por Ejecutivo (Anexo 01)</h3>
+          <div class="table-responsive">
+            <table class="lioness-table">
+              <thead>
+                <tr>
+                  <th>Supervisor (SDV)</th>
+                  <th>Ejecutivo</th>
+                  <th>Desembolso Bruto - MAF (S/)</th>
+                  <th>NEW MONEY (S/)</th>
+                  <th>% Comisión</th>
+                  <th>Comisión (S/)</th>
+                  <th>Bono (S/)</th>
+                  <th>Total Variable (S/)</th>
+                  <th>Estado Pago</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="planillaTableBody">
+                <tr>
+                  <td colspan="10" style="text-align: center; padding: 20px; color: var(--text-muted);">Seleccione un período para calcular la planilla.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DETALLE DE VENTAS DE PLANILLA -->
+        <div id="planillaDetallePanel" class="panel-box" style="display:none; border-color: var(--accent-cyan) !important;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+            <h3 id="planillaDetalleTitulo" style="color:var(--accent-cyan)">Detalle de ventas del ejecutivo</h3>
+            <button onclick="cerrarDetallePlanilla()" class="btn-logout">Cerrar detalle ✕</button>
+          </div>
+          <div class="table-responsive">
+            <table class="lioness-table">
+              <thead><tr><th>Gestión</th><th>Supervisor</th><th>Ejecutivo</th><th>Convenio</th><th>Cliente</th><th>NEW MONEY (S/) · BASE PLANILLA</th><th>Estado</th></tr></thead>
+              <tbody id="planillaDetalleBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: EXPEDIENTES Y FORMULARIOS -->
+      <section id="tab-expedientes" class="tab-content">
+        <div class="panel-box" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+          <div>
+            <h2 style="color: var(--accent-cyan); font-size: 20px;">📁 Expedientes y Formularios PDF</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Descarga directa de las plantillas y expedientes oficiales para su llenado en tu equipo.</p>
+          </div>
+          
+          <div id="adminUploadPanel" class="role-admin" style="display: none; align-items: center; gap: 10px;">
+            <input type="file" id="inputSubirPdf" accept=".pdf" style="display: none;" onchange="procesarSubidaPdfAdmin(event)">
+            <button onclick="document.getElementById('inputSubirPdf').click()" class="btn-primary">
+              ➕ Subir Nuevo PDF
+            </button>
+            <button onclick="renderizarGridExpedientes(true)" class="btn-success">
+              🔄 Actualizar Drive
+            </button>
+            <span id="contadorExpedientes" style="font-size: 12px; color: var(--text-muted); font-weight: bold;"></span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px;" id="gridExpedientes">
+          <!-- Renderizado dinámico de formularios PDF -->
+        </div>
+      </section>
+
+      <!-- PESTAÑA: GESTIÓN DE USUARIOS -->
+      <section id="tab-usuarios" class="tab-content">
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+          <div id="userAdminFormCard" class="panel-box" style="flex: 1; min-width: 310px;">
+            <h3 style="color: var(--accent-cyan); margin-bottom: 16px;" id="formUserTitle">👤 Registrar Nuevo Usuario</h3>
+            <form id="userForm" onsubmit="guardarUsuarioSubmit(event)">
+              <div style="margin-bottom: 12px;">
+                <label class="form-label">DNI / Documento (8 dígitos exactos)</label>
+                <input type="text" id="inputDni" maxlength="8" pattern="\d{8}" title="Debe ingresar exactamente 8 dígitos numéricos" oninput="this.value=this.value.replace(/\D/g,'')" required class="form-control" style="width: 100%;">
+              </div>
+              <div style="margin-bottom: 12px;">
+                <label class="form-label">Nombres y Apellidos (Automático MAYÚSCULAS)</label>
+                <input type="text" id="inputNombre" oninput="this.value=this.value.toUpperCase()" required class="form-control" style="width: 100%;">
+              </div>
+              <div style="margin-bottom: 12px;">
+                <label class="form-label">Correo Corporativo (Automático minúsculas)</label>
+                <input type="email" id="inputCorreoUser" oninput="this.value=this.value.toLowerCase().trim()" placeholder="usuario@lioness.pe" class="form-control" style="width: 100%;">
+              </div>
+              <div style="margin-bottom: 12px;">
+                <label class="form-label">Rol Asignado</label>
+                <select id="selectRol" required class="form-control" style="width: 100%;">
+                  <option value="">-- Seleccionar Rol --</option>
+                  <option value="EJECUTIVO">EJECUTIVO</option>
+                  <option value="SUPERVISOR">SUPERVISOR</option>
+                  <option value="ADMINISTRADOR">ADMINISTRADOR</option>
+                  <option value="CONSULTA_GENERAL">CONSULTA GENERAL (SOLO LECTURA)</option>
+                </select>
+              </div>
+              <div style="margin-bottom: 12px;">
+                <label class="form-label">Equipo (MAYÚSCULAS)</label>
+                <input type="text" id="inputEquipo" oninput="this.value=this.value.toUpperCase()" placeholder="Ej: LIONESS 1" class="form-control" style="width: 100%;">
+              </div>
+              <div style="margin-bottom: 16px;">
+                <label class="form-label">Supervisor a Cargo (MAYÚSCULAS)</label>
+                <input type="text" id="inputSupervisor" oninput="this.value=this.value.toUpperCase()" placeholder="NOMBRE DEL SUPERVISOR" class="form-control" style="width: 100%;">
+              </div>
+              <button type="submit" id="btnSaveUser" class="btn-primary" style="width: 100%; padding: 11px;">
+                Guardar Usuario Validado
+              </button>
+            </form>
+          </div>
+
+          <div class="panel-box" style="flex: 2; min-width: 400px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+              <h3 style="color: var(--accent-cyan);">📋 Personal Registrado</h3>
+              <button onclick="cargarTablaUsuarios()" class="btn-success" style="font-size: 12px; padding: 7px 12px;">
+                🔄 Actualizar
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="lioness-table">
+                <thead>
+                  <tr>
+                    <th>DNI</th>
+                    <th>Nombre</th>
+                    <th>Rol</th>
+                    <th>Equipo</th>
+                    <th>Acciones / Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="usuariosTableBody">
+                  <tr>
+                    <td colspan="5" style="text-align: center; padding: 20px; color: var(--text-muted);">Cargando usuarios...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: COMPARATIVO -->
+      <section id="tab-comparativo" class="tab-content">
+        <div class="cmp-hero">
+          <h2>⚖️ Comparativo Comercial</h2>
+          <p>Analiza el cierre de dos períodos, identifica avances y reconoce a los equipos con mejores resultados.</p>
+        </div>
+        <div class="cmp-filters">
+          <div><label class="form-label" for="cmpPeriodoDesde">PRIMER PERÍODO</label><select id="cmpPeriodoDesde" onchange="actualizarComparativo()" class="form-control" style="min-width:170px;"><option value="">Selecciona período</option></select></div>
+          <div><label class="form-label" for="cmpPeriodoHasta">SEGUNDO PERÍODO</label><select id="cmpPeriodoHasta" onchange="actualizarComparativo()" class="form-control" style="min-width:170px;"><option value="">Selecciona período</option></select></div>
+          <div><label class="form-label" for="cmpSupervisor">SUPERVISOR</label><select id="cmpSupervisor" onchange="actualizarComparativo()" class="form-control" style="min-width:180px;"><option value="TODOS">Todos los supervisores</option></select></div>
+          <button type="button" class="btn-primary" onclick="sincronizarTodoEnVivo(true)">↻ Actualizar datos</button>
+        </div>
+
+        <h3 class="cmp-section-title">📌 Cierre de cada período</h3>
+        <div class="cmp-period-grid">
+          <div class="cmp-period-card period-a">
+            <div class="cmp-period-head"><h3 id="cmpTituloPeriodoA">Primer período</h3><span class="badge-status st-neutro">CIERRE A</span></div>
+            <div class="cmp-period-content">
+              <div class="cmp-status-tile"><small>Operaciones</small><strong id="cmpAOps">0</strong><em id="cmpAOpsSub">Total de registros</em></div>
+              <div class="cmp-status-tile green"><small>Desembolsadas</small><strong id="cmpADes">0</strong><em id="cmpADesSub">S/ 0.00</em></div>
+              <div class="cmp-status-tile amber"><small>En proceso</small><strong id="cmpAProc">S/ 0.00</strong><em id="cmpAProcSub">0 operaciones</em></div>
+              <div class="cmp-status-tile red"><small>Rechazado</small><strong id="cmpARech">S/ 0.00</strong><em id="cmpARechSub">0 operaciones</em></div>
+              <div class="cmp-status-tile"><small>Tasa de desembolso</small><strong id="cmpATasa">0.0%</strong><em>Desembolsadas / operaciones</em></div>
+            </div>
+          </div>
+          <div class="cmp-period-card period-b">
+            <div class="cmp-period-head"><h3 id="cmpTituloPeriodoB">Segundo período</h3><span class="badge-status st-desembolsado">CIERRE B</span></div>
+            <div class="cmp-period-content">
+              <div class="cmp-status-tile"><small>Operaciones</small><strong id="cmpBOps">0</strong><em id="cmpBOpsSub">Total de registros</em></div>
+              <div class="cmp-status-tile green"><small>Desembolsadas</small><strong id="cmpBDes">0</strong><em id="cmpBDesSub">S/ 0.00</em></div>
+              <div class="cmp-status-tile amber"><small>En proceso</small><strong id="cmpBProc">S/ 0.00</strong><em id="cmpBProcSub">0 operaciones</em></div>
+              <div class="cmp-status-tile red"><small>Rechazado</small><strong id="cmpBRech">S/ 0.00</strong><em id="cmpBRechSub">0 operaciones</em></div>
+              <div class="cmp-status-tile"><small>Tasa de desembolso</small><strong id="cmpBTasa">0.0%</strong><em>Desembolsadas / operaciones</em></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="cmp-section-title">📈 ¿Qué cambió entre los períodos?</h3>
+        <div class="cmp-delta-grid">
+          <div class="cmp-delta"><small>Variación Desembolso Bruto - MAF</small><strong id="cmpVarDes">S/ 0.00</strong><span id="cmpVarDesPct" class="flat">Sin variación</span></div>
+          <div class="cmp-delta"><small>Variación de operaciones</small><strong id="cmpVarOps">0</strong><span id="cmpVarOpsPct" class="flat">Sin variación</span></div>
+          <div class="cmp-delta"><small>Variación tasa desembolso</small><strong id="cmpVarTasa">0.0 pp</strong><span id="cmpVarTasaPct" class="flat">Sin variación</span></div>
+          <div class="cmp-delta"><small>Variación monto en proceso</small><strong id="cmpVarProc">S/ 0.00</strong><span id="cmpVarProcPct" class="flat">Sin variación</span></div>
+        </div>
+
+        <h3 class="cmp-section-title">🏆 Destacados del segundo período</h3>
+        <div class="cmp-award-grid">
+          <div class="cmp-award"><div class="cmp-award-icon">🥇</div><div><small>Supervisor líder</small><strong id="cmpMejorSupervisor">Sin datos</strong><span id="cmpMejorSupervisorSub">Mayor Desembolso Bruto - MAF</span></div></div>
+          <div class="cmp-award"><div class="cmp-award-icon">🌟</div><div><small>Mejor promotor</small><strong id="cmpMejorPromotor">Sin datos</strong><span id="cmpMejorPromotorSub">Mayor Desembolso Bruto - MAF</span></div></div>
+          <div class="cmp-award"><div class="cmp-award-icon">📊</div><div><small>Más operaciones</small><strong id="cmpMasOperaciones">Sin datos</strong><span id="cmpMasOperacionesSub">Mayor cantidad</span></div></div>
+          <div class="cmp-award"><div class="cmp-award-icon">🚀</div><div><small>Mayor crecimiento</small><strong id="cmpMayorCrecimiento">Sin datos</strong><span id="cmpMayorCrecimientoSub">Vs. primer período</span></div></div>
+        </div>
+
+        <div class="cmp-panel">
+          <h3 class="cmp-section-title">Comparativo por supervisor</h3>
+          <div class="table-responsive">
+            <table class="lioness-table">
+              <thead><tr>
+                <th>Supervisor</th><th>Ops A</th><th>Ops B</th><th>Desembolso A</th><th>Desembolso B</th><th>Variación S/</th><th>Variación %</th><th>Proceso B</th><th>Rechazado B</th><th>Tasa B</th>
+              </tr></thead>
+              <tbody id="cmpTablaBody"><tr><td colspan="10">Cargando comparativo…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="cmp-panel">
+          <h3 class="cmp-section-title">Evolución de montos por estado</h3>
+          <div class="cmp-chart-box"><canvas id="chartComparativoEstados"></canvas></div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: PRESENTACIÓN GERENCIAL -->
+      <section id="tab-presentacion-gerencial" class="tab-content">
+        <div class="pg-hero">
+          <h2>🎯 Presentación Gerencial</h2>
+          <p>Genera una presentación ejecutiva lista para exponer por período, exportar a PPTX o PDF y enviar a Google Slides.</p>
+        </div>
+
+        <div class="pg-controls">
+          <div class="pg-field">
+            <label class="form-label" for="pgPeriodo">Período de gestión</label>
+            <select id="pgPeriodo" class="form-control" onchange="renderPresentacionGerencial()">
+              <option value="">Selecciona un período</option>
+            </select>
+          </div>
+          <div class="pg-field">
+            <label class="form-label" for="pgMensaje">Mensaje ejecutivo / cierre</label>
+            <input id="pgMensaje" type="text" class="form-control" value="¡Seguimos avanzando con disciplina, foco en desembolso y liderazgo LIONESS!" oninput="renderPresentacionGerencial()">
+          </div>
+          <div class="pg-actions">
+            <button type="button" class="pg-btn pg-btn-refresh" onclick="sincronizarTodoEnVivo(true)">↻ Actualizar datos</button>
+            <button type="button" class="pg-btn pg-btn-ppt" onclick="exportarPresentacionPPT()">📊 Descargar PPTX</button>
+            <button type="button" class="pg-btn pg-btn-pdf" onclick="exportarPresentacionPDF()">📄 Descargar PDF</button>
+            <button type="button" class="pg-btn pg-btn-slides" onclick="exportarAGoogleSlides()">📑 Exportar a Google Slides</button>
+          </div>
+        </div>
+
+        <div id="pgStatus" class="pg-status"></div>
+
+        <div class="pg-preview">
+          <div id="pgPreviewContainer">
+            <div class="pg-preview-empty">Selecciona un período para generar la vista previa de la presentación gerencial.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: REPORTES GLOBALES -->
+      <section id="tab-reportes-globales" class="tab-content">
+        <div class="panel-box">
+          <h2 style="color: var(--accent-cyan); font-size: 20px; margin-bottom: 10px;">📈 Reportes Globales de Dirección</h2>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Consolida y descarga la información general de operaciones y rendimiento comercial.</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn-primary" onclick="sincronizarTodoEnVivo(true)">🔄 Actualizar Datos desde Drive</button>
+            <button class="btn-success" onclick="exportarPlanillaExcel()">📊 Exportar Reporte General (CSV)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbQ5gQ065w4iN7-q44X_tG84i47hR3152yY6kU22-3hA9B_8e2G_1q72U-214S03-1/exec";
+    const CACHE_KEY_VENTAS = "lioness_cache_ventas_v3";
+    const INSTANT_CACHE_KEY_VENTAS = "lioness_ventas_instant_v2";
+    const SYNC_INTERVAL_MS = 15000;
+
+    let currentUser = null;
+    let currentToken = null;
+    let rawVentasData = [];
+    let allExpedientesData = [];
+    let lastDataSignature = "";
+    let syncTimer = null;
+    let isSyncingNow = false;
+    let chartsCache = {};
+
+    /*******************************************************
+     * UTILIDADES DE RED ANTI-CACHÉ Y FORMATEO
+     *******************************************************/
+    async function apiPost(payload) {
+      const sep = SCRIPT_URL.indexOf("?") >= 0 ? "&" : "?";
+      const bustUrl = `${SCRIPT_URL}${sep}_ts=${Date.now()}&_r=${Math.random().toString(36).slice(2, 8)}`;
+      const res = await fetch(bustUrl, {
+        method: "POST",
+        cache: "no-store",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...payload, _clientTs: Date.now() })
+      });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        return { success: false, message: "Respuesta no válida del servidor." };
+      }
+    }
+
+    function setLiveIndicator(estado, textoCustom) {
+      const dot = document.getElementById("liveDot");
+      const label = document.getElementById("liveStatusText");
+      if (!dot || !label) return;
+      if (estado === "syncing") {
+        dot.classList.add("syncing");
+        label.textContent = textoCustom || "Sincronizando...";
+      } else if (estado === "error") {
+        dot.classList.add("syncing");
+        label.textContent = textoCustom || "Reintentando...";
+      } else {
+        dot.classList.remove("syncing");
+        const hora = new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        label.textContent = textoCustom || `En vivo · ${hora}`;
+      }
+    }
+
+    function formatMoneda(num) {
+      const val = Number(num) || 0;
+      return "S/ " + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatMonedaEntera(num) {
+      const val = Number(num) || 0;
+      return "S/ " + Math.round(val).toLocaleString("en-US");
+    }
+
+    function normalizarTexto(str) {
+      return String(str || "").trim().toUpperCase();
+    }
+
+    function esDesembolsado(estatus) {
+      const s = normalizarTexto(estatus);
+      return s.includes("DESEMBOLS") || s.includes("APROBADO");
+    }
+
+    function esRechazado(estatus) {
+      const s = normalizarTexto(estatus);
+      return s.includes("RECHAZ") || s.includes("ANULAD") || s.includes("DESIST");
+    }
+
+    function obtenerNewMoneyFila(row) {
+      if (typeof row.newMoney === "number" && !isNaN(row.newMoney)) return row.newMoney;
+      const n = parseFloat(String(row.newMoney || row.NEW_MONEY || 0).replace(/[^0-9,.-]/g, "").replace(/,(?=\d{3}(?:\D|$))/g, ""));
+      return isNaN(n) ? 0 : n;
+    }
+
+    function obtenerMafFila(row) {
+      if (typeof row.mafTotal === "number" && !isNaN(row.mafTotal)) return row.mafTotal;
+      const n = parseFloat(String(row.mafTotal || row.MAF_TOTAL || row.monto || 0).replace(/[^0-9,.-]/g, "").replace(/,(?=\d{3}(?:\D|$))/g, ""));
+      return isNaN(n) ? 0 : n;
+    }
+
+    /*******************************************************
+     * INICIALIZACIÓN Y SESIÓN
+     *******************************************************/
+    document.addEventListener("DOMContentLoaded", () => {
+      const tokenGuardado = sessionStorage.getItem("lioness_token") || localStorage.getItem("lioness_token");
+      const userGuardado = sessionStorage.getItem("lioness_user") || localStorage.getItem("lioness_user");
+
+      if (!tokenGuardado || !userGuardado) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      try {
+        currentToken = tokenGuardado;
+        currentUser = JSON.parse(userGuardado);
+      } catch (e) {
+        logout();
+        return;
+      }
+
+      aplicarPermisosRol();
+      actualizarInfoUsuarioUI();
+
+      // Cargar caché inicial para pintura rápida, pero sincronizar inmediatamente en vivo
+      const cacheInit = obtenerVentasCache();
+      if (cacheInit && Array.isArray(cacheInit.ventas)) {
+        rawVentasData = filtrarVentasPorPerfil(cacheInit.ventas);
+        refrescarVistaActiva();
+      }
+
+      sincronizarTodoEnVivo(true);
+      iniciarAutoSincronizacion();
+
+      // Refrescar al volver a enfocar la ventana/pestaña del navegador
+      window.addEventListener("focus", () => {
+        sincronizarTodoEnVivo(false);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          sincronizarTodoEnVivo(false);
+        }
+      });
+    });
+
+    function aplicarPermisosRol() {
+      const rol = normalizarTexto(currentUser.rol);
+      document.querySelectorAll(".role-admin, .role-supervisor, .role-ejecutivo, .role-consulta").forEach(el => {
+        el.style.display = "none";
+      });
+
+      if (rol === "ADMINISTRADOR" || rol === "ADMIN") {
+        document.querySelectorAll(".role-admin, .role-supervisor, .role-ejecutivo, .role-consulta").forEach(el => {
+          el.style.display = el.id === "adminUploadPanel" ? "flex" : "";
+        });
+      } else if (rol === "SUPERVISOR") {
+        document.querySelectorAll(".role-supervisor, .role-ejecutivo").forEach(el => {
+          el.style.display = "";
+        });
+      } else if (rol === "EJECUTIVO") {
+        document.querySelectorAll(".role-ejecutivo").forEach(el => {
+          el.style.display = "";
+        });
+      } else {
+        document.querySelectorAll(".role-consulta").forEach(el => {
+          el.style.display = "";
+        });
+      }
+    }
+
+    function actualizarInfoUsuarioUI() {
+      const rol = normalizarTexto(currentUser.rol) || "USUARIO";
+      const nombre = normalizarTexto(currentUser.nombre) || "USUARIO LIONESS";
+      document.getElementById("userRolBadge").textContent = rol;
+      document.getElementById("userName").textContent = nombre;
+      document.getElementById("footerUserRole").textContent = rol;
+      document.getElementById("footerUserName").textContent = nombre;
+      document.getElementById("execRolePill").textContent = rol;
+      document.getElementById("execGreeting").textContent = `¡Bienvenido, ${nombre}!`;
+    }
+
+    function logout() {
+      if (syncTimer) clearInterval(syncTimer);
+      sessionStorage.clear();
+      localStorage.removeItem("lioness_token");
+      localStorage.removeItem("lioness_user");
+      localStorage.removeItem(CACHE_KEY_VENTAS);
+      localStorage.removeItem(INSTANT_CACHE_KEY_VENTAS);
+      window.location.href = "index.html";
+    }
+
+    /*******************************************************
+     * NAVEGACIÓN ENTRE PESTAÑAS Y SIDEBAR
+     *******************************************************/
+    function toggleSidebar() {
+      const sidebar = document.getElementById("mainSidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle("mobile-open");
+        overlay.classList.toggle("active");
+      } else {
+        sidebar.classList.toggle("collapsed");
+      }
+    }
+
+    function switchTab(tabId, element) {
+      document.querySelectorAll(".tab-content").forEach(sec => sec.classList.remove("active"));
+      const targetSec = document.getElementById("tab-" + tabId);
+      if (targetSec) targetSec.classList.add("active");
+
+      document.querySelectorAll(".sidebar-menu li").forEach(li => li.classList.remove("active"));
+      if (element) element.classList.add("active");
+
+      const titulos = {
+        "inicio": "Inicio",
+        "mis-ventas": "Mis Ventas & SLA",
+        "equipo": "Mi Equipo",
+        "planillas": "Planillas",
+        "expedientes": "Expedientes PDF",
+        "usuarios": "Gestión de Usuarios",
+        "comparativo": "Comparativo",
+        "reportes-globales": "Reportes Globales",
+        "presentacion-gerencial": "Presentación Gerencial"
+      };
+      document.getElementById("sectionTitle").textContent = titulos[tabId] || "Portal LIONESS";
+
+      if (window.innerWidth <= 768) {
+        document.getElementById("mainSidebar").classList.remove("mobile-open");
+        document.getElementById("sidebarOverlay").classList.remove("active");
+      }
+
+      // Refrescar vista con datos actuales y sincronizar en segundo plano con Drive
+      refrescarVistaActiva(tabId);
+      sincronizarTodoEnVivo(false);
+    }
+
+    function getActiveTabId() {
+      const active = document.querySelector(".tab-content.active");
+      return active ? active.id.replace("tab-", "") : "inicio";
+    }
+
+    function refrescarVistaActiva(tabOverride) {
+      const tab = tabOverride || getActiveTabId();
+      poblarFiltrosCombo();
+      if (tab === "inicio") {
+        actualizarDashboardInicio();
+      } else if (tab === "mis-ventas") {
+        aplicarFiltrosVentas();
+      } else if (tab === "equipo") {
+        actualizarModuloEquipo();
+      } else if (tab === "planillas") {
+        calcularPlanilla();
+      } else if (tab === "expedientes") {
+        renderizarGridExpedientes(false);
+      } else if (tab === "usuarios") {
+        cargarTablaUsuarios();
+      } else if (tab === "comparativo") {
+        actualizarComparativo();
+      } else if (tab === "presentacion-gerencial") {
+        renderPresentacionGerencial();
+      }
+    }
+
+    /*******************************************************
+     * SINCRONIZACIÓN CON GOOGLE DRIVE / APPS SCRIPT
+     *******************************************************/
+    function iniciarAutoSincronizacion() {
+      if (syncTimer) clearInterval(syncTimer);
+      syncTimer = setInterval(() => {
+        if (!document.hidden) {
+          sincronizarTodoEnVivo(false);
+        }
+      }, SYNC_INTERVAL_MS);
+    }
+
+    async function sincronizarTodoEnVivo(forzarRender = false) {
+      if (isSyncingNow) return;
+      isSyncingNow = true;
+      setLiveIndicator("syncing", "Sincronizando...");
+
+      try {
+        await cargarDashboardVentas(forzarRender);
+        const tabActual = getActiveTabId();
+        if (tabActual === "expedientes") {
+          await renderizarGridExpedientes(true);
+        } else if (tabActual === "usuarios") {
+          await cargarTablaUsuarios();
+        }
+        setLiveIndicator("live");
+      } catch (err) {
+        console.error("Error de sincronización:", err);
+        setLiveIndicator("error", "Error al sincronizar");
+      } finally {
+        isSyncingNow = false;
+      }
+    }
+
+    function obtenerVentasCache() {
+      try {
+        const s = sessionStorage.getItem(CACHE_KEY_VENTAS) || localStorage.getItem(CACHE_KEY_VENTAS) || localStorage.getItem(INSTANT_CACHE_KEY_VENTAS);
+        if (!s) return null;
+        return JSON.parse(s);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function guardarVentasCache(ventas) {
+      try {
+        const payload = JSON.stringify({ ventas, ts: Date.now() });
+        sessionStorage.setItem(CACHE_KEY_VENTAS, payload);
+        localStorage.setItem(CACHE_KEY_VENTAS, payload);
+        localStorage.setItem(INSTANT_CACHE_KEY_VENTAS, payload);
+      } catch (e) {}
+    }
+
+    function filtrarVentasPorPerfil(lista) {
+      if (!Array.isArray(lista)) return [];
+      const rol = normalizarTexto(currentUser.rol);
+      const nombre = normalizarTexto(currentUser.nombre);
+      const equipo = normalizarTexto(currentUser.equipo);
+      const supCargo = normalizarTexto(currentUser.supervisorCargo);
+
+      if (rol === "ADMINISTRADOR" || rol === "ADMIN" || rol === "CONSULTA_GENERAL" || rol === "CONSULTA" || rol === "LECTURA" || rol === "SOLO_LECTURA" || rol === "VISOR") {
+        return lista;
+      }
+      if (rol === "SUPERVISOR") {
+        return lista.filter(v => {
+          const sdv = normalizarTexto(v.sdv);
+          return (nombre && sdv === nombre) || (equipo && sdv === equipo) || (supCargo && sdv === supCargo);
+        });
+      }
+      if (rol === "EJECUTIVO") {
+        return lista.filter(v => normalizarTexto(v.ejecutivo) === nombre);
+      }
+      return [];
+    }
+
+    async function cargarDashboardVentas(forzarRender = false) {
+      const resp = await apiPost({ action: "obtenerVentas", token: currentToken });
+      if (!resp || !resp.success) {
+        if (resp && resp.message && resp.message.toLowerCase().includes("sesión expirada")) {
+          logout();
+          return;
+        }
+        throw new Error(resp ? resp.message : "No se pudieron obtener ventas.");
+      }
+
+      const ventas = Array.isArray(resp.ventas) ? resp.ventas : [];
+      guardarVentasCache(ventas);
+
+      const filtradas = filtrarVentasPorPerfil(ventas);
+      const nuevaFirma = JSON.stringify(filtradas);
+
+      rawVentasData = filtradas;
+      if (nuevaFirma !== lastDataSignature || forzarRender) {
+        lastDataSignature = nuevaFirma;
+        refrescarVistaActiva();
+      }
+    }
+
+    /*******************************************************
+     * COMBOS / FILTROS DINÁMICOS
+     *******************************************************/
+    function poblarFiltrosCombo() {
+      const gestiones = [...new Set(rawVentasData.map(v => String(v.gestion || "").trim()).filter(Boolean))];
+      const sdvs = [...new Set(rawVentasData.map(v => String(v.sdv || "").trim()).filter(Boolean))].sort();
+      const ejecutivos = [...new Set(rawVentasData.map(v => String(v.ejecutivo || "").trim()).filter(Boolean))].sort();
+      const estatuses = [...new Set(rawVentasData.map(v => String(v.estatusIsts || "").trim()).filter(Boolean))].sort();
+      const convenios = [...new Set(rawVentasData.map(v => String(v.convenio || "").trim()).filter(Boolean))].sort();
+
+      poblarSelect("filterGestion", gestiones, "-- Todas las Gestiones --", true);
+      poblarSelect("filterSdv", sdvs, "-- Todos los SDV --", false);
+      poblarSelect("filterEjecutivo", ejecutivos, "-- Todos los Ejecutivos --", false);
+      poblarSelect("filterEstatus", estatuses, "-- Todos los Estatus --", false);
+
+      poblarSelect("filterPlanillaGestion", gestiones, "-- Todas las Gestiones --", true);
+      poblarSelect("filterPlanillaSdv", sdvs, "-- Todos los SDV --", false);
+
+      poblarSelect("eqFilterGestion", gestiones, "Todas las gestiones", true);
+      poblarSelect("eqFilterSdv", sdvs, "Todos los supervisores", false);
+      poblarSelect("eqFilterEjecutivo", ejecutivos, "Todos los ejecutivos", false);
+      poblarSelect("eqFilterConvenio", convenios, "Todos los convenios", false);
+
+      poblarSelect("cmpSupervisor", sdvs, "Todos los supervisores", false);
+      poblarComparativoPeriodos(gestiones);
+
+      poblarSelect("pgPeriodo", gestiones, "Selecciona un período", false, false);
+      const pgSel = document.getElementById("pgPeriodo");
+      if (pgSel && !pgSel.value && gestiones.length > 0) {
+        pgSel.value = gestiones[gestiones.length - 1];
+      }
+
+      poblarSelect("exportVentasGestion", gestiones, "Todas las gestiones", true);
+    }
+
+    function poblarSelect(id, items, defaultLabel, includeTodos = true, keepSelected = true) {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const prevVal = keepSelected ? sel.value : "";
+      let html = "";
+      if (includeTodos) {
+        html += `<option value="TODOS">${defaultLabel}</option>`;
+      } else if (defaultLabel) {
+        html += `<option value="">${defaultLabel}</option>`;
+      }
+      items.forEach(item => {
+        const esc = item.replace(/"/g, "&quot;");
+        html += `<option value="${esc}">${item}</option>`;
+      });
+      sel.innerHTML = html;
+      if (prevVal && [...sel.options].some(o => o.value === prevVal)) {
+        sel.value = prevVal;
+      }
+    }
+
+    function poblarComparativoPeriodos(gestiones) {
+      const desde = document.getElementById("cmpPeriodoDesde");
+      const hasta = document.getElementById("cmpPeriodoHasta");
+      if (!desde || !hasta) return;
+      const prevA = desde.value;
+      const prevB = hasta.value;
+
+      let opts = `<option value="">Selecciona período</option>`;
+      gestiones.forEach(g => {
+        opts += `<option value="${g.replace(/"/g, "&quot;")}">${g}</option>`;
+      });
+      desde.innerHTML = opts;
+      hasta.innerHTML = opts;
+
+      if (prevA && gestiones.includes(prevA)) desde.value = prevA;
+      else if (gestiones.length >= 2) desde.value = gestiones[gestiones.length - 2];
+      else if (gestiones.length === 1) desde.value = gestiones[0];
+
+      if (prevB && gestiones.includes(prevB)) hasta.value = prevB;
+      else if (gestiones.length >= 1) hasta.value = gestiones[gestiones.length - 1];
+    }
+
+    /*******************************************************
+     * PESTAÑA: INICIO (DASHBOARD EJECUTIVO)
+     *******************************************************/
+    function actualizarDashboardInicio() {
+      const gestiones = [...new Set(rawVentasData.map(v => String(v.gestion || "").trim()).filter(Boolean))];
+      const periodoActual = gestiones.length > 0 ? gestiones[gestiones.length - 1] : "MES ACTUAL";
+
+      document.getElementById("execMonthBadge").textContent = `${periodoActual} · RESUMEN EJECUTIVO`;
+      document.getElementById("execPeriodLabel").textContent = periodoActual;
+      document.getElementById("execChartPeriod").textContent = periodoActual;
+      document.getElementById("execRankPeriod").textContent = periodoActual;
+
+      const rowsMes = gestiones.length > 0
+        ? rawVentasData.filter(v => String(v.gestion || "").trim() === periodoActual)
+        : rawVentasData;
+
+      let desembolsoMaf = 0, desembolsoNm = 0, cantDes = 0;
+      let procesoMonto = 0, cantProc = 0;
+      let rechazadoMonto = 0, cantRech = 0;
+
+      const porSupervisor = {};
+      const porEjecutivo = {};
+
+      rowsMes.forEach(r => {
+        const maf = obtenerMafFila(r);
+        const nm = obtenerNewMoneyFila(r);
+        const est = r.estatusIsts;
+        const sdv = String(r.sdv || "SIN SUPERVISOR").trim();
+        const ejec = String(r.ejecutivo || "SIN EJECUTIVO").trim();
+
+        if (!porSupervisor[sdv]) porSupervisor[sdv] = { maf: 0, nm: 0 };
+        if (!porEjecutivo[ejec]) porEjecutivo[ejec] = { nombre: ejec, sdv, maf: 0, nm: 0, ops: 0 };
+        porEjecutivo[ejec].ops += 1;
+
+        if (esDesembolsado(est)) {
+          desembolsoMaf += maf;
+          desembolsoNm += nm;
+          cantDes += 1;
+          porSupervisor[sdv].maf += maf;
+          porSupervisor[sdv].nm += nm;
+          porEjecutivo[ejec].maf += maf;
+          porEjecutivo[ejec].nm += nm;
+        } else if (esRechazado(est)) {
+          rechazadoMonto += maf;
+          cantRech += 1;
+        } else {
+          procesoMonto += maf;
+          cantProc += 1;
+        }
+      });
+
+      document.getElementById("execDesembolso").textContent = formatMoneda(desembolsoMaf);
+      document.getElementById("execDesembolsoSub").textContent = `${cantDes} operaciones desembolsadas`;
+      document.getElementById("execNewMoney").textContent = formatMoneda(desembolsoNm);
+      document.getElementById("execProceso").textContent = formatMoneda(procesoMonto);
+      document.getElementById("execProcesoSub").textContent = `${cantProc} operaciones en gestión`;
+      document.getElementById("execRechazado").textContent = formatMoneda(rechazadoMonto);
+      document.getElementById("execRechazadoSub").textContent = `${cantRech} operaciones rechazadas`;
+      document.getElementById("execOps").textContent = rowsMes.length.toLocaleString();
+      document.getElementById("execOpsSub").textContent = `Total gestionado en ${periodoActual}`;
+
+      // Gráfico por Supervisor
+      const supLabels = Object.keys(porSupervisor).sort((a, b) => porSupervisor[b].maf - porSupervisor[a].maf);
+      renderChart("execChartGestion", {
+        type: "bar",
+        data: {
+          labels: supLabels,
+          datasets: [
+            {
+              label: "Desembolso Bruto - MAF (S/)",
+              data: supLabels.map(k => porSupervisor[k].maf),
+              backgroundColor: "rgba(192, 132, 252, 0.75)",
+              borderColor: "#c084fc",
+              borderWidth: 1,
+              borderRadius: 6
+            },
+            {
+              label: "New Money (S/)",
+              data: supLabels.map(k => porSupervisor[k].nm),
+              backgroundColor: "rgba(255, 138, 61, 0.78)",
+              borderColor: "#ff8a3d",
+              borderWidth: 1,
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#e2e8f0", font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: "#cbd5e1", font: { size: 10 } }, grid: { color: "rgba(255,255,255,0.06)" } },
+            y: { ticks: { color: "#cbd5e1", font: { size: 10 } }, grid: { color: "rgba(255,255,255,0.06)" } }
+          }
+        }
+      });
+
+      // Top 5 Ejecutivos
+      const top5 = Object.values(porEjecutivo).sort((a, b) => b.maf - a.maf).slice(0, 5);
+      const maxMaf = top5.length > 0 ? Math.max(top5[0].maf, 1) : 1;
+      const rankEl = document.getElementById("execRanking");
+      if (top5.length === 0) {
+        rankEl.innerHTML = `<div class="exec-empty">Sin operaciones desembolsadas en ${periodoActual}.</div>`;
+      } else {
+        rankEl.innerHTML = top5.map((ej, idx) => {
+          const pct = Math.min(100, Math.round((ej.maf / maxMaf) * 100));
+          return `
+            <div class="exec-rank-row">
+              <div class="exec-rank-num">#${idx + 1}</div>
+              <div>
+                <div class="exec-rank-name">${ej.nombre}</div>
+                <div class="exec-rank-meta">${ej.sdv} · ${ej.ops} ops</div>
+                <div class="exec-progress"><span style="width:${pct}%"></span></div>
+              </div>
+              <div>
+                <div class="exec-rank-money">${formatMonedaEntera(ej.maf)}</div>
+                <div class="exec-rank-nm">NM: ${formatMonedaEntera(ej.nm)}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    /*******************************************************
+     * PESTAÑA: MIS VENTAS & SLA
+     *******************************************************/
+    function onSdvChange() {
+      const sdvSel = document.getElementById("filterSdv").value;
+      const base = sdvSel === "TODOS"
+        ? rawVentasData
+        : rawVentasData.filter(v => String(v.sdv || "").trim() === sdvSel);
+      const ejecutivos = [...new Set(base.map(v => String(v.ejecutivo || "").trim()).filter(Boolean))].sort();
+      poblarSelect("filterEjecutivo", ejecutivos, "-- Todos los Ejecutivos --", true, true);
+      aplicarFiltrosVentas();
+    }
+
+    function obtenerVentasFiltradas() {
+      const fGestion = document.getElementById("filterGestion")?.value || "TODOS";
+      const fSdv = document.getElementById("filterSdv")?.value || "TODOS";
+      const fEjec = document.getElementById("filterEjecutivo")?.value || "TODOS";
+      const fEst = document.getElementById("filterEstatus")?.value || "TODOS";
+      const search = normalizarTexto(document.getElementById("searchClient")?.value || "");
+
+      return rawVentasData.filter(v => {
+        if (fGestion !== "TODOS" && String(v.gestion || "").trim() !== fGestion) return false;
+        if (fSdv !== "TODOS" && String(v.sdv || "").trim() !== fSdv) return false;
+        if (fEjec !== "TODOS" && String(v.ejecutivo || "").trim() !== fEjec) return false;
+        if (fEst !== "TODOS" && String(v.estatusIsts || "").trim() !== fEst) return false;
+        if (search) {
+          const dni = normalizarTexto(v.dniCliente);
+          const nom = normalizarTexto(v.nombreCliente);
+          if (!dni.includes(search) && !nom.includes(search)) return false;
+        }
+        return true;
+      });
+    }
+
+    function aplicarFiltrosVentas() {
+      const lista = obtenerVentasFiltradas();
+      let desembolso = 0, newMoney = 0, evaluacion = 0, rechazado = 0, cantDes = 0;
+
+      lista.forEach(v => {
+        const maf = obtenerMafFila(v);
+        const nm = obtenerNewMoneyFila(v);
+        if (esDesembolsado(v.estatusIsts)) {
+          desembolso += maf;
+          newMoney += nm;
+          cantDes += 1;
+        } else if (esRechazado(v.estatusIsts)) {
+          rechazado += maf;
+        } else {
+          evaluacion += maf;
+        }
+      });
+
+      document.getElementById("kpiDesembolsado").textContent = formatMoneda(desembolso);
+      document.getElementById("kpiNewMoney").textContent = formatMoneda(newMoney);
+      document.getElementById("kpiEvaluacion").textContent = formatMoneda(evaluacion);
+      document.getElementById("kpiRechazado").textContent = formatMoneda(rechazado);
+      document.getElementById("kpiCantDesembolso").textContent = cantDes.toLocaleString();
+
+      renderTablaVentas(lista);
+    }
+
+    function renderTablaVentas(lista) {
+      const tbody = document.getElementById("ventasTableBody");
+      if (!tbody) return;
+      if (!lista || lista.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted)">No hay operaciones con los filtros seleccionados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = lista.slice(0, 250).map(v => {
+        const maf = obtenerMafFila(v);
+        const nm = obtenerNewMoneyFila(v);
+        const est = v.estatusIsts || "EN EVALUACION";
+        let badgeClass = "st-proceso";
+        if (esDesembolsado(est)) badgeClass = "st-desembolsado";
+        else if (esRechazado(est)) badgeClass = "st-rechazado";
+
+        const telClean = String(v.telefono || "").replace(/\D/g, "");
+        const waLink = telClean ? `https://wa.me/${telClean.startsWith("51") ? telClean : "51" + telClean}` : "";
+        const callLink = telClean ? `tel:${telClean}` : "";
+
+        return `
+          <tr>
+            <td><strong>${v.gestion || "-"}</strong></td>
+            <td>${v.sdv || "-"}</td>
+            <td>${v.ejecutivo || "-"}</td>
+            <td>${v.convenio || "-"}</td>
+            <td>
+              <div style="font-weight:800;color:#fff">${v.nombreCliente || "-"}</div>
+              <div style="font-size:11px;color:var(--text-muted)">DNI: ${v.dniCliente || "-"}</div>
+            </td>
+            <td>
+              <div style="font-weight:800;color:#6ef7c8">${formatMoneda(maf)}</div>
+              <div style="font-size:11px;color:#8cf2ff">NM: ${formatMoneda(nm)}</div>
+            </td>
+            <td><span class="badge-status ${badgeClass}">${est}</span></td>
+            <td>
+              <div class="action-group">
+                ${waLink ? `<a href="${waLink}" target="_blank" class="btn-act btn-wa" title="WhatsApp">WA</a>` : ""}
+                ${callLink ? `<a href="${callLink}" class="btn-act btn-call" title="Llamar">Tel</a>` : ""}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /*******************************************************
+     * EXPORTACIÓN XLSX - MIS VENTAS
+     *******************************************************/
+    function abrirModalExportacionVentas() {
+      const estados = [...new Set(rawVentasData.map(v => String(v.estatusIsts || "").trim()).filter(Boolean))].sort();
+      const cont = document.getElementById("listaEstadosExportacion");
+      cont.innerHTML = estados.map(st => `
+        <label class="mv-status-option">
+          <input type="checkbox" class="chk-estado-export" value="${st.replace(/"/g, "&quot;")}" checked onchange="actualizarContadorEstadosExportacion()">
+          <span>${st}</span>
+        </label>
+      `).join("");
+      actualizarContadorEstadosExportacion();
+      document.getElementById("modalExportVentas").classList.add("active");
+    }
+
+    function cerrarModalExportacionVentas() {
+      document.getElementById("modalExportVentas").classList.remove("active");
+    }
+
+    function marcarEstadosExportacion(marcar) {
+      document.querySelectorAll(".chk-estado-export").forEach(c => { c.checked = marcar; });
+      actualizarContadorEstadosExportacion();
+    }
+
+    function actualizarContadorEstadosExportacion() {
+      const checks = [...document.querySelectorAll(".chk-estado-export")];
+      const marcados = checks.filter(c => c.checked).length;
+      const el = document.getElementById("contadorEstadosExportacion");
+      if (el) el.textContent = `${marcados} de ${checks.length} estados seleccionados.`;
+    }
+
+    function exportarMisVentasXLSX() {
+      if (typeof XLSX === "undefined") {
+        alert("La librería XLSX no está disponible.");
+        return;
+      }
+      const gestSel = document.getElementById("exportVentasGestion").value;
+      const estadosSel = new Set([...document.querySelectorAll(".chk-estado-export:checked")].map(c => c.value));
+
+      const filas = rawVentasData.filter(v => {
+        if (gestSel !== "TODOS" && String(v.gestion || "").trim() !== gestSel) return false;
+        if (estadosSel.size > 0 && !estadosSel.has(String(v.estatusIsts || "").trim())) return false;
+        return true;
+      }).map(v => ({
+        Gestion: v.gestion,
+        SDV: v.sdv,
+        Ejecutivo: v.ejecutivo,
+        Convenio: v.convenio,
+        DNI_Cliente: v.dniCliente,
+        Nombre_Cliente: v.nombreCliente,
+        MAF_Total: obtenerMafFila(v),
+        Desembolso_New_Money: obtenerNewMoneyFila(v),
+        Estatus_ISTS: v.estatusIsts
+      }));
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(filas);
+      XLSX.utils.book_append_sheet(wb, ws, "Mis_Ventas");
+      XLSX.writeFile(wb, `Portal_LIONESS_Ventas_${Date.now()}.xlsx`);
+      cerrarModalExportacionVentas();
+    }
+
+    /*******************************************************
+     * PESTAÑA: MI EQUIPO
+     *******************************************************/
+    function actualizarModuloEquipo() {
+      const fGest = document.getElementById("eqFilterGestion")?.value || "TODOS";
+      const fSdv = document.getElementById("eqFilterSdv")?.value || "TODOS";
+      const fEjec = document.getElementById("eqFilterEjecutivo")?.value || "TODOS";
+      const fConv = document.getElementById("eqFilterConvenio")?.value || "TODOS";
+
+      const lista = rawVentasData.filter(v => {
+        if (fGest !== "TODOS" && String(v.gestion || "").trim() !== fGest) return false;
+        if (fSdv !== "TODOS" && String(v.sdv || "").trim() !== fSdv) return false;
+        if (fEjec !== "TODOS" && String(v.ejecutivo || "").trim() !== fEjec) return false;
+        if (fConv !== "TODOS" && String(v.convenio || "").trim() !== fConv) return false;
+        return true;
+      });
+
+      let desembolso = 0, newMoney = 0, proceso = 0, rechazo = 0, cantDes = 0;
+      const supMap = {}, ejecMap = {}, convMap = {}, convSet = new Set();
+
+      lista.forEach(v => {
+        const maf = obtenerMafFila(v);
+        const nm = obtenerNewMoneyFila(v);
+        const sdv = String(v.sdv || "SIN SDV").trim();
+        const ejec = String(v.ejecutivo || "SIN EJECUTIVO").trim();
+        const conv = String(v.convenio || "SIN CONVENIO").trim();
+        if (conv) convSet.add(conv);
+
+        if (!supMap[sdv]) supMap[sdv] = { sdv, des: 0, proc: 0, rech: 0, ops: 0, cantDes: 0 };
+        const keyEq = `${sdv}|||${ejec}`;
+        if (!ejecMap[keyEq]) ejecMap[keyEq] = { sdv, ejec, ops: 0, des: 0, proc: 0, rech: 0, cantDes: 0, convenios: new Set() };
+        ejecMap[keyEq].ops += 1;
+        ejecMap[keyEq].convenios.add(conv);
+
+        if (!convMap[conv]) convMap[conv] = { conv, sdvSet: new Set(), ejecSet: new Set(), ops: 0, des: 0, proc: 0, rech: 0, cantDes: 0 };
+        convMap[conv].sdvSet.add(sdv);
+        convMap[conv].ejecSet.add(ejec);
+        convMap[conv].ops += 1;
+
+        if (esDesembolsado(v.estatusIsts)) {
+          desembolso += maf;
+          newMoney += nm;
+          cantDes += 1;
+          supMap[sdv].des += maf;
+          supMap[sdv].cantDes += 1;
+          ejecMap[keyEq].des += maf;
+          ejecMap[keyEq].cantDes += 1;
+          convMap[conv].des += maf;
+          convMap[conv].cantDes += 1;
+        } else if (esRechazado(v.estatusIsts)) {
+          rechazo += maf;
+          supMap[sdv].rech += maf;
+          ejecMap[keyEq].rech += maf;
+          convMap[conv].rech += maf;
+        } else {
+          proceso += maf;
+          supMap[sdv].proc += maf;
+          ejecMap[keyEq].proc += maf;
+          convMap[conv].proc += maf;
+        }
+      });
+
+      const tasa = lista.length > 0 ? ((cantDes / lista.length) * 100).toFixed(1) + "%" : "0%";
+      document.getElementById("eqKpiOperaciones").textContent = lista.length.toLocaleString();
+      document.getElementById("eqKpiDesembolso").textContent = formatMonedaEntera(desembolso);
+      document.getElementById("eqKpiDesembolsoSub").textContent = `${cantDes} operaciones`;
+      document.getElementById("eqKpiNewMoney").textContent = formatMoneda(newMoney);
+      document.getElementById("eqKpiProceso").textContent = formatMonedaEntera(proceso);
+      document.getElementById("eqKpiRechazo").textContent = formatMonedaEntera(rechazo);
+      document.getElementById("eqKpiTasa").textContent = tasa;
+      document.getElementById("eqKpiConvenios").textContent = convSet.size.toLocaleString();
+
+      const supSorted = Object.values(supMap).sort((a, b) => b.des - a.des);
+      renderChart("chartEquipoSupervisores", {
+        type: "bar",
+        data: {
+          labels: supSorted.map(x => x.sdv),
+          datasets: [{ label: "Desembolso Bruto - MAF (S/)", data: supSorted.map(x => x.des), backgroundColor: "rgba(0, 229, 255, 0.7)", borderRadius: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: "#e2e8f0" } } }, scales: { x: { ticks: { color: "#cbd5e1" } }, y: { ticks: { color: "#cbd5e1" } } } }
+      });
+
+      const ejecSorted = Object.values(ejecMap).sort((a, b) => b.des - a.des).slice(0, 10);
+      renderChart("chartEquipoEjecutivos", {
+        type: "bar",
+        data: {
+          labels: ejecSorted.map(x => x.ejec),
+          datasets: [{ label: "Desembolso Bruto - MAF (S/)", data: ejecSorted.map(x => x.des), backgroundColor: "rgba(32, 224, 160, 0.72)", borderRadius: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: "#e2e8f0" } } }, scales: { x: { ticks: { color: "#cbd5e1" } }, y: { ticks: { color: "#cbd5e1" } } } }
+      });
+
+      const convSorted = Object.values(convMap).sort((a, b) => b.des - a.des).slice(0, 10);
+      renderChart("chartEquipoConvenios", {
+        type: "bar",
+        data: {
+          labels: convSorted.map(x => x.conv),
+          datasets: [{ label: "Desembolso Bruto - MAF (S/)", data: convSorted.map(x => x.des), backgroundColor: "rgba(179, 107, 255, 0.72)", borderRadius: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: "#e2e8f0" } } }, scales: { x: { ticks: { color: "#cbd5e1" } }, y: { ticks: { color: "#cbd5e1" } } } }
+      });
+
+      const eqBody = document.getElementById("eqEquipoTableBody");
+      eqBody.innerHTML = Object.values(ejecMap).sort((a, b) => b.des - a.des).map(row => {
+        const t = row.ops > 0 ? ((row.cantDes / row.ops) * 100).toFixed(1) + "%" : "0.0%";
+        return `
+          <tr>
+            <td>${row.sdv}</td>
+            <td><strong>${row.ejec}</strong></td>
+            <td>${row.ops}</td>
+            <td style="color:#6ef7c8;font-weight:800">${formatMoneda(row.des)}</td>
+            <td style="color:#ffe68c">${formatMoneda(row.proc)}</td>
+            <td style="color:#ff94a6">${formatMoneda(row.rech)}</td>
+            <td>${t}</td>
+            <td>${row.convenios.size}</td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="8" style="text-align:center;padding:18px;color:var(--text-muted)">Sin datos para mostrar.</td></tr>`;
+
+      const convBody = document.getElementById("eqConveniosTableBody");
+      convBody.innerHTML = Object.values(convMap).sort((a, b) => b.des - a.des).map((c, i) => {
+        const t = c.ops > 0 ? ((c.cantDes / c.ops) * 100).toFixed(1) + "%" : "0.0%";
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${c.conv}</strong></td>
+            <td>${[...c.sdvSet].join(", ")}</td>
+            <td>${c.ejecSet.size}</td>
+            <td>${c.ops}</td>
+            <td style="color:#6ef7c8;font-weight:800">${formatMoneda(c.des)}</td>
+            <td style="color:#ffe68c">${formatMoneda(c.proc)}</td>
+            <td style="color:#ff94a6">${formatMoneda(c.rech)}</td>
+            <td>${t}</td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="9" style="text-align:center;padding:18px;color:var(--text-muted)">Sin convenios registrados.</td></tr>`;
+
+      const alertsEl = document.getElementById("eqAlerts");
+      const lider = supSorted[0];
+      alertsEl.innerHTML = `
+        <div class="eq-alert">
+          <b>Supervisor líder</b>
+          <p>${lider ? `${lider.sdv} lidera con ${formatMoneda(lider.des)} desembolsados.` : "Sin desembolsos en el filtro actual."}</p>
+        </div>
+        <div class="eq-alert">
+          <b>Monto en proceso</b>
+          <p>Existen ${formatMoneda(proceso)} en evaluación/tránsito por impulsar al cierre.</p>
+        </div>
+      `;
+    }
+
+    /*******************************************************
+     * PESTAÑA: PLANILLAS
+     *******************************************************/
+    let ultimaPlanillaCalculada = [];
+
+    function calcularPlanilla() {
+      const fGest = document.getElementById("filterPlanillaGestion")?.value || "TODOS";
+      const fSdv = document.getElementById("filterPlanillaSdv")?.value || "TODOS";
+
+      const desembolsadas = rawVentasData.filter(v => {
+        if (!esDesembolsado(v.estatusIsts)) return false;
+        if (fGest !== "TODOS" && String(v.gestion || "").trim() !== fGest) return false;
+        if (fSdv !== "TODOS" && String(v.sdv || "").trim() !== fSdv) return false;
+        return true;
+      });
+
+      const mapa = {};
+      let totMaf = 0, totNm = 0, totCom = 0, totBono = 0;
+
+      desembolsadas.forEach(v => {
+        const maf = obtenerMafFila(v);
+        const nm = obtenerNewMoneyFila(v);
+        const sdv = String(v.sdv || "SIN SDV").trim();
+        const ejec = String(v.ejecutivo || "SIN EJECUTIVO").trim();
+        const key = `${sdv}|||${ejec}`;
+
+        if (!mapa[key]) {
+          mapa[key] = { sdv, ejecutivo: ejec, maf: 0, nm: 0, ops: [] };
+        }
+        mapa[key].maf += maf;
+        mapa[key].nm += nm;
+        mapa[key].ops.push(v);
+      });
+
+      const filas = Object.values(mapa).map(item => {
+        const pctCom = item.nm >= 100000 ? 0.025 : (item.nm >= 50000 ? 0.02 : 0.015);
+        const comision = item.nm * pctCom;
+        const bono = item.nm >= 150000 ? 500 : 0;
+        const totalVar = comision + bono;
+
+        totMaf += item.maf;
+        totNm += item.nm;
+        totCom += comision;
+        totBono += bono;
+
+        return {
+          ...item,
+          pctDisplay: (pctCom * 100).toFixed(1) + "%",
+          comision,
+          bono,
+          totalVar,
+          estado: "CALCULADO"
+        };
+      }).sort((a, b) => b.nm - a.nm);
+
+      ultimaPlanillaCalculada = filas;
+
+      document.getElementById("kpiPlanillaDesembolso").textContent = formatMoneda(totMaf);
+      document.getElementById("kpiPlanillaNewMoney").textContent = formatMoneda(totNm);
+      document.getElementById("kpiPlanillaComisiones").textContent = formatMoneda(totCom);
+      document.getElementById("kpiPlanillaBonos").textContent = formatMoneda(totBono);
+      document.getElementById("kpiPlanillaTotalPagar").textContent = formatMoneda(totCom + totBono);
+
+      const tbody = document.getElementById("planillaTableBody");
+      if (filas.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:20px;color:var(--text-muted)">No hay operaciones desembolsadas para el filtro seleccionado.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filas.map((f, idx) => `
+        <tr>
+          <td>${f.sdv}</td>
+          <td><strong>${f.ejecutivo}</strong></td>
+          <td>${formatMoneda(f.maf)}</td>
+          <td>${formatMoneda(f.nm)}</td>
+          <td>${f.pctDisplay}</td>
+          <td class="planilla-comision">${formatMoneda(f.comision)}</td>
+          <td class="planilla-bono">${formatMoneda(f.bono)}</td>
+          <td class="planilla-total">${formatMoneda(f.totalVar)}</td>
+          <td><span class="badge-status st-desembolsado">${f.estado}</span></td>
+          <td><button class="btn-primary" style="min-height:30px;padding:4px 10px;font-size:11px" onclick="verDetallePlanilla(${idx})">Ver detalle</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function verDetallePlanilla(idx) {
+      const item = ultimaPlanillaCalculada[idx];
+      if (!item) return;
+      document.getElementById("planillaDetalleTitulo").textContent = `Detalle de ventas · ${item.ejecutivo} (${item.sdv})`;
+      document.getElementById("planillaDetalleBody").innerHTML = item.ops.map(v => `
+        <tr>
+          <td>${v.gestion}</td>
+          <td>${v.sdv}</td>
+          <td>${v.ejecutivo}</td>
+          <td>${v.convenio}</td>
+          <td>${v.nombreCliente} (${v.dniCliente})</td>
+          <td style="font-weight:800;color:#6ef7c8">${formatMoneda(obtenerNewMoneyFila(v))}</td>
+          <td>${v.estatusIsts}</td>
+        </tr>
+      `).join("");
+      document.getElementById("planillaDetallePanel").style.display = "block";
+    }
+
+    function cerrarDetallePlanilla() {
+      document.getElementById("planillaDetallePanel").style.display = "none";
+    }
+
+    function aprobarPlanilla() {
+      alert("Planilla validada según base NEW MONEY.");
+    }
+
+    function exportarPlanillaExcel() {
+      if (!ultimaPlanillaCalculada.length) {
+        alert("No hay datos de planilla para exportar.");
+        return;
+      }
+      const csvRows = [
+        ["Supervisor", "Ejecutivo", "Desembolso Bruto MAF", "New Money", "% Comision", "Comision", "Bono", "Total Variable"],
+        ...ultimaPlanillaCalculada.map(f => [f.sdv, f.ejecutivo, f.maf, f.nm, f.pctDisplay, f.comision, f.bono, f.totalVar])
+      ];
+      const csv = csvRows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Planilla_LIONESS_${Date.now()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /*******************************************************
+     * PESTAÑA: EXPEDIENTES PDF
+     *******************************************************/
+    async function renderizarGridExpedientes(forzarServidor = true) {
+      const grid = document.getElementById("gridExpedientes");
+      if (!grid) return;
+
+      if (forzarServidor) {
+        grid.innerHTML = `<div class="exp-glass-card"><p style="color:var(--text-muted)">Sincronizando expedientes desde Google Drive...</p></div>`;
+        try {
+          const resp = await apiPost({ action: "obtenerExpedientes", token: currentToken });
+          if (resp && resp.success && Array.isArray(resp.expedientes)) {
+            allExpedientesData = resp.expedientes;
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      const contador = document.getElementById("contadorExpedientes");
+      if (contador) contador.textContent = `${allExpedientesData.length} archivo(s)`;
+
+      if (!allExpedientesData.length) {
+        grid.innerHTML = `<div class="exp-glass-card"><h3 style="color:var(--accent-cyan)">Sin expedientes</h3><p style="color:var(--text-muted);margin-top:8px">No se encontraron archivos en la carpeta de Drive.</p></div>`;
+        return;
+      }
+
+      const rol = normalizarTexto(currentUser.rol);
+      const esAdmin = rol === "ADMINISTRADOR" || rol === "ADMIN";
+
+      grid.innerHTML = allExpedientesData.map(exp => `
+        <div class="exp-glass-card">
+          <div>
+            <div style="font-size:11px;color:var(--accent-cyan);font-weight:800;text-transform:uppercase">${exp.mimeType || "ARCHIVO"}</div>
+            <h4 style="color:#fff;font-size:15px;margin:6px 0">${exp.nombre || "Expediente"}</h4>
+            <p style="font-size:12px;color:var(--text-muted)">${exp.nombreCliente ? `${exp.nombreCliente} (${exp.dniCliente})` : "Plantilla / Expediente"}</p>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+            ${exp.url ? `<a href="${exp.url}" target="_blank" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center">Abrir en Drive</a>` : ""}
+            ${esAdmin && exp.id ? `<button onclick="eliminarExpediente('${exp.id}')" class="btn-logout">Eliminar</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function procesarSubidaPdfAdmin(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64 = String(reader.result).split(",")[1];
+        const resp = await apiPost({
+          action: "subirExpediente",
+          token: currentToken,
+          archivo: { nombre: file.name, mimeType: file.type || "application/pdf", base64 }
+        });
+        alert(resp.message || "Proceso completado.");
+        event.target.value = "";
+        await renderizarGridExpedientes(true);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function eliminarExpediente(fileId) {
+      if (!confirm("¿Enviar este expediente a la papelera de Drive?")) return;
+      const resp = await apiPost({ action: "eliminarExpediente", token: currentToken, fileId });
+      alert(resp.message || "Expediente eliminado.");
+      await renderizarGridExpedientes(true);
+    }
+
+    /*******************************************************
+     * PESTAÑA: GESTIÓN DE USUARIOS
+     *******************************************************/
+    async function cargarTablaUsuarios() {
+      const tbody = document.getElementById("usuariosTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--text-muted)">Actualizando usuarios desde Drive...</td></tr>`;
+
+      const resp = await apiPost({ action: "obtenerUsuarios", token: currentToken });
+      if (!resp || !resp.success || !Array.isArray(resp.usuarios)) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--accent-red)">No se pudieron cargar los usuarios.</td></tr>`;
+        return;
+      }
+
+      if (!resp.usuarios.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--text-muted)">No hay usuarios registrados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = resp.usuarios.map(u => `
+        <tr>
+          <td><strong>${u.dni}</strong></td>
+          <td>${u.nombre}</td>
+          <td><span class="badge-status st-neutro">${u.rol}</span></td>
+          <td>${u.equipo || "-"}</td>
+          <td>${u.supervisorCargo || "ACTIVO"}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function guardarUsuarioSubmit(e) {
+      e.preventDefault();
+      const usuario = {
+        dni: document.getElementById("inputDni").value.trim(),
+        nombre: document.getElementById("inputNombre").value.trim(),
+        correo: document.getElementById("inputCorreoUser").value.trim(),
+        rol: document.getElementById("selectRol").value,
+        equipo: document.getElementById("inputEquipo").value.trim(),
+        supervisorCargo: document.getElementById("inputSupervisor").value.trim()
+      };
+      const resp = await apiPost({ action: "guardarUsuario", token: currentToken, usuario });
+      alert(resp.message || "Guardado.");
+      if (resp && resp.success) {
+        document.getElementById("userForm").reset();
+        await cargarTablaUsuarios();
+      }
+    }
+
+    /*******************************************************
+     * PESTAÑA: COMPARATIVO
+     *******************************************************/
+    function actualizarComparativo() {
+      const perA = document.getElementById("cmpPeriodoDesde")?.value || "";
+      const perB = document.getElementById("cmpPeriodoHasta")?.value || "";
+      const supFilter = document.getElementById("cmpSupervisor")?.value || "TODOS";
+
+      document.getElementById("cmpTituloPeriodoA").textContent = perA || "Primer período";
+      document.getElementById("cmpTituloPeriodoB").textContent = perB || "Segundo período";
+
+      const calcPeriodo = (periodo) => {
+        const rows = rawVentasData.filter(v => {
+          if (periodo && String(v.gestion || "").trim() !== periodo) return false;
+          if (supFilter !== "TODOS" && String(v.sdv || "").trim() !== supFilter) return false;
+          return true;
+        });
+        let ops = rows.length, desMonto = 0, desCant = 0, procMonto = 0, procCant = 0, rechMonto = 0, rechCant = 0;
+        const porSup = {}, porProm = {};
+
+        rows.forEach(r => {
+          const maf = obtenerMafFila(r);
+          const sdv = String(r.sdv || "SIN SDV").trim();
+          const prom = String(r.ejecutivo || "SIN EJECUTIVO").trim();
+          if (!porSup[sdv]) porSup[sdv] = { sdv, ops: 0, des: 0, proc: 0, rech: 0, cantDes: 0 };
+          if (!porProm[prom]) porProm[prom] = { prom, des: 0, ops: 0 };
+          porSup[sdv].ops += 1;
+          porProm[prom].ops += 1;
+
+          if (esDesembolsado(r.estatusIsts)) {
+            desMonto += maf; desCant += 1;
+            porSup[sdv].des += maf; porSup[sdv].cantDes += 1;
+            porProm[prom].des += maf;
+          } else if (esRechazado(r.estatusIsts)) {
+            rechMonto += maf; rechCant += 1;
+            porSup[sdv].rech += maf;
+          } else {
+            procMonto += maf; procCant += 1;
+            porSup[sdv].proc += maf;
+          }
+        });
+        const tasa = ops > 0 ? (desCant / ops) * 100 : 0;
+        return { ops, desMonto, desCant, procMonto, procCant, rechMonto, rechCant, tasa, porSup, porProm };
+      };
+
+      const a = calcPeriodo(perA);
+      const b = calcPeriodo(perB);
+
+      document.getElementById("cmpAOps").textContent = a.ops;
+      document.getElementById("cmpADes").textContent = a.desCant;
+      document.getElementById("cmpADesSub").textContent = formatMoneda(a.desMonto);
+      document.getElementById("cmpAProc").textContent = formatMoneda(a.procMonto);
+      document.getElementById("cmpAProcSub").textContent = `${a.procCant} operaciones`;
+      document.getElementById("cmpARech").textContent = formatMoneda(a.rechMonto);
+      document.getElementById("cmpARechSub").textContent = `${a.rechCant} operaciones`;
+      document.getElementById("cmpATasa").textContent = a.tasa.toFixed(1) + "%";
+
+      document.getElementById("cmpBOps").textContent = b.ops;
+      document.getElementById("cmpBDes").textContent = b.desCant;
+      document.getElementById("cmpBDesSub").textContent = formatMoneda(b.desMonto);
+      document.getElementById("cmpBProc").textContent = formatMoneda(b.procMonto);
+      document.getElementById("cmpBProcSub").textContent = `${b.procCant} operaciones`;
+      document.getElementById("cmpBRech").textContent = formatMoneda(b.rechMonto);
+      document.getElementById("cmpBRechSub").textContent = `${b.rechCant} operaciones`;
+      document.getElementById("cmpBTasa").textContent = b.tasa.toFixed(1) + "%";
+
+      const diffDes = b.desMonto - a.desMonto;
+      const pctDes = a.desMonto > 0 ? ((diffDes / a.desMonto) * 100).toFixed(1) + "%" : "N/A";
+      document.getElementById("cmpVarDes").textContent = (diffDes >= 0 ? "+" : "") + formatMoneda(diffDes);
+      document.getElementById("cmpVarDesPct").textContent = pctDes;
+      document.getElementById("cmpVarDesPct").className = diffDes > 0 ? "up" : (diffDes < 0 ? "down" : "flat");
+
+      const diffOps = b.ops - a.ops;
+      document.getElementById("cmpVarOps").textContent = (diffOps >= 0 ? "+" : "") + diffOps;
+      document.getElementById("cmpVarOpsPct").textContent = `${a.ops} → ${b.ops}`;
+
+      const diffTasa = b.tasa - a.tasa;
+      document.getElementById("cmpVarTasa").textContent = (diffTasa >= 0 ? "+" : "") + diffTasa.toFixed(1) + " pp";
+
+      const diffProc = b.procMonto - a.procMonto;
+      document.getElementById("cmpVarProc").textContent = (diffProc >= 0 ? "+" : "") + formatMoneda(diffProc);
+
+      const supsB = Object.values(b.porSup).sort((x, y) => y.des - x.des);
+      document.getElementById("cmpMejorSupervisor").textContent = supsB[0] ? supsB[0].sdv : "Sin datos";
+      document.getElementById("cmpMejorSupervisorSub").textContent = supsB[0] ? formatMoneda(supsB[0].des) : "Mayor Desembolso Bruto - MAF";
+
+      const promsB = Object.values(b.porProm).sort((x, y) => y.des - x.des);
+      document.getElementById("cmpMejorPromotor").textContent = promsB[0] ? promsB[0].prom : "Sin datos";
+      document.getElementById("cmpMejorPromotorSub").textContent = promsB[0] ? formatMoneda(promsB[0].des) : "Mayor Desembolso Bruto - MAF";
+
+      const masOps = Object.values(b.porProm).sort((x, y) => y.ops - x.ops);
+      document.getElementById("cmpMasOperaciones").textContent = masOps[0] ? masOps[0].prom : "Sin datos";
+      document.getElementById("cmpMasOperacionesSub").textContent = masOps[0] ? `${masOps[0].ops} operaciones` : "Mayor cantidad";
+
+      const allSups = [...new Set([...Object.keys(a.porSup), ...Object.keys(b.porSup)])].sort();
+      let mayorCrec = { nombre: "Sin datos", val: -Infinity, texto: "Vs. primer período" };
+
+      document.getElementById("cmpTablaBody").innerHTML = allSups.map(sdv => {
+        const ra = a.porSup[sdv] || { ops: 0, des: 0, proc: 0, rech: 0, cantDes: 0 };
+        const rb = b.porSup[sdv] || { ops: 0, des: 0, proc: 0, rech: 0, cantDes: 0 };
+        const varS = rb.des - ra.des;
+        const varP = ra.des > 0 ? ((varS / ra.des) * 100) : null;
+        if (varP !== null && varP > mayorCrec.val) {
+          mayorCrec = { nombre: sdv, val: varP, texto: `${varP >= 0 ? "+" : ""}${varP.toFixed(1)}% vs. cierre A` };
+        }
+        const tasaB = rb.ops > 0 ? ((rb.cantDes / rb.ops) * 100).toFixed(1) + "%" : "0.0%";
+        return `
+          <tr>
+            <td><strong>${sdv}</strong></td>
+            <td>${ra.ops}</td>
+            <td>${rb.ops}</td>
+            <td>${formatMoneda(ra.des)}</td>
+            <td style="color:#6ef7c8;font-weight:800">${formatMoneda(rb.des)}</td>
+            <td class="${varS >= 0 ? "up" : "down"}">${varS >= 0 ? "+" : ""}${formatMoneda(varS)}</td>
+            <td>${varP !== null ? `${varP >= 0 ? "+" : ""}${varP.toFixed(1)}%` : "-"}</td>
+            <td>${formatMoneda(rb.proc)}</td>
+            <td>${formatMoneda(rb.rech)}</td>
+            <td>${tasaB}</td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="10">Sin datos comparativos.</td></tr>`;
+
+      document.getElementById("cmpMayorCrecimiento").textContent = mayorCrec.nombre;
+      document.getElementById("cmpMayorCrecimientoSub").textContent = mayorCrec.texto;
+
+      renderChart("chartComparativoEstados", {
+        type: "bar",
+        data: {
+          labels: ["Desembolsado", "En Proceso", "Rechazado"],
+          datasets: [
+            { label: perA || "Período A", data: [a.desMonto, a.procMonto, a.rechMonto], backgroundColor: "rgba(0, 229, 255, 0.72)", borderRadius: 6 },
+            { label: perB || "Período B", data: [b.desMonto, b.procMonto, b.rechMonto], backgroundColor: "rgba(32, 224, 160, 0.72)", borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: "#e2e8f0" } } }, scales: { x: { ticks: { color: "#cbd5e1" } }, y: { ticks: { color: "#cbd5e1" } } } }
+      });
+    }
+
+    /*******************************************************
+     * PRESENTACIÓN GERENCIAL
+     *******************************************************/
+    function renderPresentacionGerencial() {
+      const periodo = document.getElementById("pgPeriodo")?.value || "";
+      const mensaje = document.getElementById("pgMensaje")?.value || "";
+      const cont = document.getElementById("pgPreviewContainer");
+      if (!cont) return;
+
+      if (!periodo) {
+        cont.innerHTML = `<div class="pg-preview-empty">Selecciona un período para generar la presentación gerencial.</div>`;
+        return;
+      }
+
+      const rows = rawVentasData.filter(v => String(v.gestion || "").trim() === periodo);
+      let desMaf = 0, desNm = 0, procM = 0, rechM = 0;
+      rows.forEach(r => {
+        const maf = obtenerMafFila(r);
+        const nm = obtenerNewMoneyFila(r);
+        if (esDesembolsado(r.estatusIsts)) { desMaf += maf; desNm += nm; }
+        else if (esRechazado(r.estatusIsts)) rechM += maf;
+        else procM += maf;
+      });
+
+      cont.innerHTML = `
+        <div class="pg-export-root" id="pgSlidesRoot">
+          <div class="pg-slide cover">
+            <div>
+              <div class="pg-brand">PORTAL LIONESS · DIRECCIÓN COMERCIAL</div>
+              <div class="pg-cover-title">REPORTE GERENCIAL</div>
+              <div class="pg-cover-period">PERÍODO: ${periodo}</div>
+              <div class="pg-cover-message">${mensaje}</div>
+              <div class="pg-cover-foot">Actualizado en vivo · ${new Date().toLocaleString("es-PE")}</div>
+            </div>
+          </div>
+          <div class="pg-slide">
+            <h2>Resumen Ejecutivo <span class="pg-sub">${periodo}</span></h2>
+            <div class="pg-summary">
+              <div class="pg-kpi"><small>Desembolso MAF</small><strong>${formatMoneda(desMaf)}</strong><span>Aprobado / Desembolsado</span></div>
+              <div class="pg-kpi"><small>New Money</small><strong>${formatMoneda(desNm)}</strong><span>Base comisión</span></div>
+              <div class="pg-kpi"><small>En Proceso</small><strong>${formatMoneda(procM)}</strong><span>Gestión activa</span></div>
+              <div class="pg-kpi"><small>Rechazado</small><strong>${formatMoneda(rechM)}</strong><span>No cursado</span></div>
+              <div class="pg-kpi"><small>Operaciones</small><strong>${rows.length}</strong><span>Total período</span></div>
+            </div>
+            <div class="pg-message">
+              <b>MENSAJE DE DIRECCIÓN</b>
+              <div>${mensaje}</div>
+            </div>
+            <div class="pg-footer"><span>PORTAL LIONESS</span><span>${periodo}</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setPgStatus(tipo, msg) {
+      const el = document.getElementById("pgStatus");
+      if (!el) return;
+      el.className = `pg-status show ${tipo}`;
+      el.textContent = msg;
+    }
+
+    async function exportarPresentacionPDF() {
+      const root = document.getElementById("pgSlidesRoot");
+      if (!root || typeof html2canvas === "undefined" || !window.jspdf) {
+        setPgStatus("err", "Genera primero la vista previa de la presentación.");
+        return;
+      }
+      setPgStatus("info", "Generando PDF gerencial...");
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: "landscape", unit: "px", format: [1180, 665] });
+      const slides = [...root.querySelectorAll(".pg-slide")];
+      for (let i = 0; i < slides.length; i++) {
+        const canvas = await html2canvas(slides[i], { scale: 1.5, useCORS: true });
+        const img = canvas.toDataURL("image/jpeg", 0.92);
+        if (i > 0) pdf.addPage([1180, 665], "landscape");
+        pdf.addImage(img, "JPEG", 0, 0, 1180, 665);
+      }
+      pdf.save(`Presentacion_LIONESS_${document.getElementById("pgPeriodo").value || "Reporte"}.pdf`);
+      setPgStatus("ok", "PDF descargado correctamente.");
+    }
+
+    function exportarPresentacionPPT() {
+      if (typeof PptxGenJS === "undefined") {
+        setPgStatus("err", "Librería PPTX no cargada.");
+        return;
+      }
+      const periodo = document.getElementById("pgPeriodo")?.value || "PERÍODO";
+      const mensaje = document.getElementById("pgMensaje")?.value || "";
+      const pptx = new PptxGenJS();
+      pptx.layout = "LAYOUT_16x9";
+      const slide = pptx.addSlide();
+      slide.background = { color: "0A192F" };
+      slide.addText("PORTAL LIONESS — REPORTE GERENCIAL", { x: 0.7, y: 0.8, w: 12, h: 0.6, color: "00E5FF", fontSize: 22, bold: true });
+      slide.addText(`Período: ${periodo}`, { x: 0.7, y: 1.5, w: 12, h: 0.5, color: "FFD85A", fontSize: 18, bold: true });
+      slide.addText(mensaje, { x: 0.7, y: 2.4, w: 11.5, h: 1.2, color: "FFFFFF", fontSize: 16 });
+      pptx.writeFile({ fileName: `Presentacion_LIONESS_${periodo}.pptx` });
+      setPgStatus("ok", "Presentación PPTX generada.");
+    }
+
+    function exportarAGoogleSlides() {
+      exportarPresentacionPPT();
+      window.open("https://slides.google.com", "_blank");
+      setPgStatus("info", "Se descargó el PPTX y se abrió Google Slides para importarlo.");
+    }
+
+    /*******************************************************
+     * HELPER DE CHART.JS
+     *******************************************************/
+    function renderChart(canvasId, config) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || typeof Chart === "undefined") return;
+      if (chartsCache[canvasId]) {
+        chartsCache[canvasId].destroy();
+      }
+      chartsCache[canvasId] = new Chart(canvas.getContext("2d"), config);
+    }
+  </script>
+</body>
+</html>
